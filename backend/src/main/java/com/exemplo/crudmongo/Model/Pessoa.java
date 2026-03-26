@@ -1,23 +1,37 @@
 package com.exemplo.crudmongo.Model;
-import org.springframework.data.annotation.Id;
-import org.springframework.data.mongodb.core.mapping.Document;  
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 
 
-@Document(collection = "pessoa") // Indica que esta classe é um documento MongoDB na coleção "pessoa"
-public class Pessoa {
+@Entity
+@Table(name = "pessoa")
+public class Pessoa 
+{
 
     @Id // Indica que este campo é o identificador único do documento
-    private String id ;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id ;
+
     private String nome;
     private int idade;
 
+    public Pessoa() 
+    {
+    }
+
     // Getter para o campo id
-    public String getId() {
+    public Long getId() 
+    {
         return id;
     }
 
     // Setter para o campo id
-    public void setId(String id) {
+    public void setId(Long id) 
+    {
         this.id = id;
     }
 

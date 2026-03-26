@@ -1,11 +1,11 @@
 package com.exemplo.crudmongo.repository;
 
-import com.exemplo.crudmongo.Model.Pessoa;
-import org.springframework.data.mongodb.repository.MongoRepository;
+import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
+import com.exemplo.crudmongo.Model.Pessoa;
 
 @Repository
-public interface PessoaRepository extends MongoRepository<Pessoa, String> {
+public interface PessoaRepository extends JpaRepository<Pessoa, Long> {
 }
 
 
