@@ -26,14 +26,13 @@
     <properties>
         <java.version>17</java.version>
     </properties>
-
     <dependencies>
         <!-- Dependência para aplicações web com Spring Boot -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
         </dependency>
-
+        
         <!-- REMOVER ESSE CÓDIGO 
         <dependency>
             <groupId>org.springframework.boot</groupId>
@@ -82,7 +81,7 @@
             <version>2.5.0</version>
         </dependency>
     </dependencies>
-    
+ 
     <build>
         <plugins>
             <!-- Plugin para empacotar e executar aplicações Spring Boot -->

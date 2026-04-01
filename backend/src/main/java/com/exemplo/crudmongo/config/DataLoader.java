@@ -1,7 +1,7 @@
 package com.exemplo.crudmongo.config;
 
-import com.exemplo.crudmongo.Model.Pessoa;
-import com.exemplo.crudmongo.repository.PessoaRepository;
+import com.exemplo.crudmongo.Model.Curso;
+import com.exemplo.crudmongo.repository.CursoRepository;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -13,21 +13,21 @@ import java.util.Locale;
 public class DataLoader {
 
     @Bean
-    CommandLineRunner loadDatabase(PessoaRepository repository) {
+    CommandLineRunner loadDatabase(CursoRepository repository) {
         return args -> {
             if (repository.count() == 0) {
                 Faker faker = new Faker(new Locale("pt-BR"));
 
                 for (int i = 0; i < 200; i++) {
-                    Pessoa pessoa = new Pessoa();
-                    pessoa.setNome(faker.name().fullName());
-                    pessoa.setIdade(faker.number().numberBetween(18, 70));
-                    repository.save(pessoa);
+                    Curso curso = new Curso();
+                    curso.setNome(faker.educator().course());
+                    curso.setCargaHoraria(faker.number().numberBetween(20, 200));
+                    repository.save(curso);
                 }
 
-                System.out.println("✅ Banco populado com 200 registros!");
+                System.out.println("✅ Banco de cursos populado com 200 registros!");
             } else {
-                System.out.println("ℹ️ Banco já contém dados, não foi necessário repopular.");
+                System.out.println("ℹ️ Banco de cursos já contém dados, não foi necessário repopular.");
             }
         };
     }
