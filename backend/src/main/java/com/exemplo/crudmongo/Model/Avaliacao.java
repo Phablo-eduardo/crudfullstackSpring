@@ -3,6 +3,8 @@ package com.exemplo.crudmongo.Model;
 import jakarta.persistence.*;
 import lombok.Data;
 
+import java.time.LocalDate;
+
 @Data
 @Entity(name = "avaliacoes")
 @Table(name = "tb_avaliacoes")
@@ -14,6 +16,6 @@ public class Avaliacao {
     private Long pessoaId;
     private Long disciplinaId;
     private double nota;
-    private String data;
+    private LocalDate data;
     private boolean ativo;
 }

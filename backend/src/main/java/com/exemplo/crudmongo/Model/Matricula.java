@@ -1,7 +1,6 @@
 package com.exemplo.crudmongo.Model;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import lombok.Data;
 
 @Data
@@ -9,6 +8,8 @@ import lombok.Data;
 @Table(name = "tb_matriculas")
 public class Matricula {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private Long pessoaId;
     private Long disciplinaId;
