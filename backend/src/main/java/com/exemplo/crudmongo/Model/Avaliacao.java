@@ -5,6 +5,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import java.util.LocalDate;
 
 @Entity
 @Table(name = "avaliacoes")
@@ -17,7 +18,7 @@ public class Avaliacao {
     private Long pessoaId;
     private Long disciplinaId;
     private double nota;
-    private String data;
+    private LocalDate data;
     private boolean ativo;
 
     public Avaliacao() {
@@ -46,11 +47,11 @@ public class Avaliacao {
     public void setNota(double nota) {
         this.nota = nota;
     }
-    public String getData() {
+    public LocalDate getData() {
         return data;
     }
 
-    public void setData(String data) {
+    public void setData(LocalDate data) {
         this.data = data;
     }
 

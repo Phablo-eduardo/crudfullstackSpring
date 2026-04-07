@@ -7,7 +7,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import com.github.javafaker.Faker;
 
-
+import java.util.LocalDate;
 import java.util.Locale;
 @Configuration
 public class AvaliacaoDataLoader {
@@ -20,8 +20,11 @@ public class AvaliacaoDataLoader {
 
                 for (int i = 0; i < 200; i++) {
                     Avaliacao avaliacao = new Avaliacao();
-                    avaliacao.setNome(faker.educator().course());
-                    avaliacao.setCargaHoraria(faker.number().numberBetween(20, 200));
+                    avaliacao.setPessoaId(faker.number().numberBetween(10000L, 100000L));
+                    avaliacao.setDisciplinaId(faker.number().numberBetween(1L, 50L));
+                    avaliacao.setNota(faker.number().randomDouble(1, 0, 10));
+                    avaliacao.setData(faker.date().past(30, TimeUnit.DAYS).toInstant().atZone(ZoneId.systemDefault()).toLocalDate());
+                    avaliacao.setAtivo(faker.bool().bool());
                     repository.save(avaliacao);
                 }
 

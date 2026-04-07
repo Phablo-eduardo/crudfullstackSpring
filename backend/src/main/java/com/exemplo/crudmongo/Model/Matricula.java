@@ -6,6 +6,8 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
+import java.util.LocalDate;
+
 @Entity
 @Table(name = "matriculas")
 public class Matricula {
@@ -16,7 +18,7 @@ public class Matricula {
 
     private Long pessoaId;
     private Long cursoId;
-    private String dataMatricula;
+    private LocalDate dataMatricula;
     private boolean ativo;
 
     public Matricula() {
@@ -46,11 +48,11 @@ public class Matricula {
         this.cursoId = cursoId;
     }
 
-    public String getDataMatricula() {
+    public LocalDate getDataMatricula() {
         return dataMatricula;
     }
 
-    public void setDataMatricula(String dataMatricula) {
+    public void setDataMatricula(LocalDate dataMatricula) {
         this.dataMatricula = dataMatricula;
     }
 
