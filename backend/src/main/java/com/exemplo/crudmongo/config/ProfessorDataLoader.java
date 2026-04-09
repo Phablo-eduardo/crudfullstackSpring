@@ -2,17 +2,34 @@ package com.exemplo.crudmongo.config;
 
 import com.exemplo.crudmongo.Model.Professor;
 import com.exemplo.crudmongo.repository.ProfessorRepository;
+import com.github.javafaker.Faker;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
+import java.util.Locale;
+
 @Configuration
 public class ProfessorDataLoader {
     @Bean
-    CommandLineRunner initProfessor(ProfessorRepository repository) {
+    CommandLineRunner loadProfessorDatabase(ProfessorRepository repository) {
         return args -> {
-            repository.save(new Professor(null, "Jo√£o Silva", "Matem√°tica", true));
-            repository.save(new Professor(null, "Maria Souza", "Hist√≥ria", true));
+            if (repository.count() == 0) {
+                Faker faker = new Faker(new Locale("pt-BR"));
+
+                for (int i = 0; i < 50; i++) {
+                    Professor professor = new Professor();
+                    professor.setNome(faker.name().fullName());
+                    professor.setIdade(faker.number().numberBetween(25, 65));
+                    professor.setEmail(faker.internet().emailAddress());
+                    professor.setAtivo(faker.bool().bool());
+                    repository.save(professor);
+                }
+
+                System.out.println("? Banco de professores populado com 50 registros!");
+            } else {
+                System.out.println("?? Banco de professores j· contÈm dados, n„o foi necess·rio repopular.");
+            }
         };
     }
 }

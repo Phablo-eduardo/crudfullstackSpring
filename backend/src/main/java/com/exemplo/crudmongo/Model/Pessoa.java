@@ -22,6 +22,14 @@ public class Pessoa {
     public Pessoa() {
     }
 
+    public Pessoa(Long id, String nome, int idade, String email, boolean ativo) {
+        this.id = id;
+        this.nome = nome;
+        this.idade = idade;
+        this.email = email;
+        this.ativo = ativo;
+    }
+
     public Long getId() {
         return id;
     }

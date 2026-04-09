@@ -21,6 +21,13 @@ public class Curso {
     public Curso() {
     }
 
+    public Curso(Long id, String nome, int cargaHoraria, boolean ativo) {
+        this.id = id;
+        this.nome = nome;
+        this.cargaHoraria = cargaHoraria;
+        this.ativo = ativo;
+    }
+
     public Long getId() {
         return id;
     }

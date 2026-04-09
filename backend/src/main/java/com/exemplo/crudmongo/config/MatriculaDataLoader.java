@@ -2,17 +2,34 @@ package com.exemplo.crudmongo.config;
 
 import com.exemplo.crudmongo.Model.Matricula;
 import com.exemplo.crudmongo.repository.MatriculaRepository;
+import com.github.javafaker.Faker;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+
+import java.util.Locale;
 
 @Configuration
 public class MatriculaDataLoader {
     @Bean
     CommandLineRunner initMatricula(MatriculaRepository repository) {
         return args -> {
-            repository.save(new Matricula(null, 1L, 1L, "2024-01-01", true));
-            repository.save(new Matricula(null, 2L, 2L, "2024-01-02", true));
+            if (repository.count() == 0) {
+                Faker faker = new Faker(new Locale("pt-BR"));
+
+                for (int i = 0; i < 100; i++) {
+                    Matricula matricula = new Matricula();
+                    matricula.setPessoaId((long) faker.number().numberBetween(1, 100));
+                    matricula.setCursoId((long) faker.number().numberBetween(1, 50));
+                    matricula.setDataMatricula(faker.date().past(365, [System.TimeUnit]::DAYS).toString());
+                    matricula.setAtivo(faker.bool().bool());
+                    repository.save(matricula);
+                }
+
+                System.out.println("? Banco de matrículas populado com 100 registros!");
+            } else {
+                System.out.println("?? Banco de matrículas já contém dados, não foi necessário repopular.");
+            }
         };
     }
 }
