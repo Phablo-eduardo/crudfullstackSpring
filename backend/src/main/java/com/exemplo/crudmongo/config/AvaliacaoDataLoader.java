@@ -8,6 +8,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 import java.util.Locale;
+import java.util.concurrent.TimeUnit;
 
 @Configuration
 public class AvaliacaoDataLoader {
@@ -27,9 +28,9 @@ public class AvaliacaoDataLoader {
                     repository.save(avaliacao);
                 }
 
-                System.out.println("? Banco de avaliações populado com 50 registros!");
+                System.out.println("? Banco de avaliaï¿½ï¿½es populado com 50 registros!");
             } else {
-                System.out.println("?? Banco de avaliações já contém dados, não foi necessário repopular.");
+                System.out.println("?? Banco de avaliaï¿½ï¿½es jï¿½ contï¿½m dados, nï¿½o foi necessï¿½rio repopular.");
             }
         };
     }

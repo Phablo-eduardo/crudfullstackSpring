@@ -8,6 +8,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 import java.util.Locale;
+import java.util.concurrent.TimeUnit;
 
 @Configuration
 public class MatriculaDataLoader {
@@ -26,9 +27,9 @@ public class MatriculaDataLoader {
                     repository.save(matricula);
                 }
 
-                System.out.println("? Banco de matrículas populado com 100 registros!");
+                System.out.println("? Banco de matrï¿½culas populado com 100 registros!");
             } else {
-                System.out.println("?? Banco de matrículas já contém dados, não foi necessário repopular.");
+                System.out.println("?? Banco de matrï¿½culas jï¿½ contï¿½m dados, nï¿½o foi necessï¿½rio repopular.");
             }
         };
     }
