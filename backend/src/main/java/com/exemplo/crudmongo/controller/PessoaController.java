@@ -1,5 +1,7 @@
 package com.exemplo.crudmongo.controller;
 
+import org.springframework.data.domain.Page;
+
 import com.exemplo.crudmongo.model.Pessoa;
 import com.exemplo.crudmongo.service.PessoaService;
 import org.springframework.web.bind.annotation.*;
@@ -34,5 +36,26 @@ public class PessoaController {
     @DeleteMapping("/{id}")
     public void excluir(@PathVariable Long id) {
         service.excluir(id);
+    }
+
+
+
+
+    @GetMapping("/nome")
+    public List<Pessoa> buscarPorNome(@RequestParam("valor") String nome) {
+        return service.buscarPorNome(nome);
+    }
+
+    // Buscar pessoas por idade (ex: /pessoas/idade?valor=30)
+    @GetMapping("/idade")
+    public List<Pessoa> buscarPorIdade(@RequestParam("valor") Integer idade) {
+        return service.buscarPorIdade(idade);
+    }
+
+    // Paginação (ex: /pessoas/pagina?numero=0&tamanho=10)
+    @GetMapping("/pagina")
+    public Page<Pessoa> listarPaginado(@RequestParam(defaultValue = "0") int numero,
+                                       @RequestParam(defaultValue = "10") int tamanho) {
+        return service.listarPaginado(numero, tamanho);
     }
 }
