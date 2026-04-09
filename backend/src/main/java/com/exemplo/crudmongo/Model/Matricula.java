@@ -6,7 +6,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
-import java.util.LocalDate;
+import java.time.LocalDate;
 
 @Entity
 @Table(name = "matriculas")

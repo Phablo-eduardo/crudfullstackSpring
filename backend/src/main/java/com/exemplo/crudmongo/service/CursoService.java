@@ -2,6 +2,10 @@ package com.exemplo.crudmongo.service;
 
 import java.util.List;
 
+//parte que vai realizar a lógica de pesquisas e consultas
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.PathVariable;
 
@@ -26,6 +30,14 @@ public class CursoService {
      */
     public List<Curso> listarTodas() {
         return repository.findAll();
+    }
+
+    public List<Curso> buscarPorNome(String nome) {
+        return repository.findByNomeContainingIgnoreCase(nome);
+    }
+
+    public Page<Curso> listarPaginado(int pagina, int tamanho) {
+        return repository.findAll(PageRequest.of(pagina, tamanho));
     }
 
     /**

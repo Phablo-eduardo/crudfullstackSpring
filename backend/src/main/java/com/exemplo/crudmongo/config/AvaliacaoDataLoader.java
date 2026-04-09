@@ -7,7 +7,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import com.github.javafaker.Faker;
 
-import java.util.LocalDate;
+import java.time.LocalDate;
 import java.util.Locale;
 @Configuration
 public class AvaliacaoDataLoader {
