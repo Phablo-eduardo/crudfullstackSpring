@@ -23,12 +23,12 @@ public class AvaliacaoDataLoader {
                     avaliacao.setPessoaId((long) faker.number().numberBetween(1, 100));
                     avaliacao.setDisciplinaId((long) faker.number().numberBetween(1, 20));
                     avaliacao.setNota(faker.number().randomDouble(1, 0, 10));
-                    avaliacao.setData(faker.date().past(365, [System.TimeUnit]::DAYS).toString());
+                    avaliacao.setData(faker.date().past(365, TimeUnit.DAYS).toString());
                     avaliacao.setAtivo(faker.bool().bool());
                     repository.save(avaliacao);
                 }
 
-                System.out.println("? Banco de avalia��es populado com 50 registros!");
+                System.out.println("✅ Banco de avaliações populado com 50 registros!");
             } else {
                 System.out.println("?? Banco de avalia��es j� cont�m dados, n�o foi necess�rio repopular.");
             }

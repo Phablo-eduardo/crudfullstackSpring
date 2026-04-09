@@ -22,12 +22,12 @@ public class MatriculaDataLoader {
                     Matricula matricula = new Matricula();
                     matricula.setPessoaId((long) faker.number().numberBetween(1, 100));
                     matricula.setCursoId((long) faker.number().numberBetween(1, 50));
-                    matricula.setDataMatricula(faker.date().past(365, [System.TimeUnit]::DAYS).toString());
+                    matricula.setDataMatricula(faker.date().past(365, TimeUnit.DAYS).toString());
                     matricula.setAtivo(faker.bool().bool());
                     repository.save(matricula);
                 }
 
-                System.out.println("? Banco de matr�culas populado com 100 registros!");
+                System.out.println("✅ Banco de matrículas populado com 100 registros!");
             } else {
                 System.out.println("?? Banco de matr�culas j� cont�m dados, n�o foi necess�rio repopular.");
             }
