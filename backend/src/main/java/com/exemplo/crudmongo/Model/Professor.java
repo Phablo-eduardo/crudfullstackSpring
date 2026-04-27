@@ -16,6 +16,7 @@ public class Professor {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private String nome;
+    private Integer idade;
     private String area;
     private boolean ativo;
 }
