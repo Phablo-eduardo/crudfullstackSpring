@@ -3,7 +3,6 @@ package com.exemplo.crudmongo.service;
 import com.exemplo.crudmongo.Model.Disciplina;
 import com.exemplo.crudmongo.repository.DisciplinaRepository;
 import org.springframework.stereotype.Service;
-import org.springframework.web.bind.annotation.PathVariable;
 
 import java.util.List;
 
@@ -16,20 +15,27 @@ public class DisciplinaService {
         this.repository = repository;
     }
 
+    // Salva nova disciplina
     public Disciplina salvar(Disciplina disciplina) {
         return repository.save(disciplina);
     }
 
+    // Retorna todas as disciplinas
     public List<Disciplina> listarTodas() {
         return repository.findAll();
     }
 
-    public Disciplina atualizar(@PathVariable Long id, Disciplina novaDisciplina) {
-        repository.findById(id).map(d -> {
+    // Atualiza campos de uma disciplina existente
+    public Disciplina atualizar(Long id, Disciplina novaDisciplina) {
+        return repository.findById(id).map(d -> {
             d.setNome(novaDisciplina.getNome());
             d.setCargaHoraria(novaDisciplina.getCargaHoraria());
             return repository.save(d);
         }).orElseThrow(() -> new RuntimeException("Disciplina não encontrada"));
-        return novaDisciplina;
+    }
+
+    // Deleta pelo ID — usa o deleteById herdado do JpaRepository
+    public void excluir(Long id) {
+        repository.deleteById(id);
     }
 }
