@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
 
 @RestController
@@ -24,7 +25,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 public class ProfessorController {
 
     @Autowired
-    private final ProfessorService service;
+    private ProfessorService service;
 
     public ProfessorController(ProfessorService service) {
         this.service = service;
@@ -62,8 +63,8 @@ public class ProfessorController {
      * @return Pessoa criada
      */
     @PostMapping
-    public Pessoa criar(@RequestBody Pessoa pessoa) {
-        return service.salvar(pessoa);
+    public Professor criar(@RequestBody Professor professor) {
+        return service.salvar(professor);
     }
 
     /**
@@ -75,9 +76,8 @@ public class ProfessorController {
      * @return Pessoa atualizada
      */
     @PutMapping("/{id}")
-    public Pessoa atualizar(@PathVariable Long id,
-            @RequestBody Pessoa pessoa) {
-        return service.atualizar(id, pessoa);
+    public Professor atualizar(@PathVariable Long id, @RequestBody Professor professor) {
+        return service.atualizar(id, professor);
     }
 
     /**
