@@ -46,7 +46,7 @@ public class JwtAuthFilter extends OncePerRequestFilter {
             }
         }
 
-        // 🔥 DEBUG IMPORTANTE
+        
         System.out.println("REQUEST: " + request.getRequestURI());
         System.out.println("USERNAME: " + username);
 

@@ -23,7 +23,7 @@ public class PessoaController {
         return service.listarTodas();
     }
 
-    // 🔥 BUSCAR POR ID (ESSA ERA A QUE FALTAVA)
+    // BUSCAR POR ID 
     @GetMapping("/{id}")
     public Pessoa buscarPorId(@PathVariable Long id) {
         return service.buscarPorId(id);

@@ -20,7 +20,7 @@ public class PessoaService {
         return repository.findAll();
     }
 
-    // 🔥 BUSCAR POR ID (ESSENCIAL PRO SEU TESTE)
+    // BUSCAR POR ID 
     public Pessoa buscarPorId(Long id) {
         return repository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Pessoa não encontrada"));
