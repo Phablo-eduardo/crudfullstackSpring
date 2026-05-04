@@ -31,48 +31,48 @@ public class JwtAuthFilter extends OncePerRequestFilter {
                                     FilterChain filterChain)
             throws ServletException, IOException {
 
-        final String authHeader = request.getHeader("Authorization");
+        String authHeader = request.getHeader("Authorization");
 
+        String token = null;
         String username = null;
-        String jwt = null;
 
-        // 🔐 Extrai token com segurança
         if (authHeader != null && authHeader.startsWith("Bearer ")) {
+            token = authHeader.substring(7);
+
             try {
-                jwt = authHeader.substring(7);
-                username = jwtUtil.extractUsername(jwt);
+                username = jwtUtil.extractUsername(token);
             } catch (Exception e) {
-                // token inválido → ignora e segue request sem quebrar
-                filterChain.doFilter(request, response);
-                return;
+                System.out.println("TOKEN INVÁLIDO: " + e.getMessage());
             }
         }
 
-        // 🔐 Só autentica se tiver username e ainda não estiver autenticado
-        if (username != null &&
-                SecurityContextHolder.getContext().getAuthentication() == null) {
+        // 🔥 DEBUG IMPORTANTE
+        System.out.println("REQUEST: " + request.getRequestURI());
+        System.out.println("USERNAME: " + username);
+
+        if (username != null && SecurityContextHolder.getContext().getAuthentication() == null) {
 
             UserDetails userDetails = usuarioService.loadUserByUsername(username);
 
-            // 🔐 valida token com segurança (evita null)
-            if (jwt != null && jwtUtil.isTokenValid(jwt, userDetails.getUsername())) {
+            if (jwtUtil.isTokenValid(token, userDetails.getUsername())) {
 
-                UsernamePasswordAuthenticationToken authToken =
+                UsernamePasswordAuthenticationToken auth =
                         new UsernamePasswordAuthenticationToken(
                                 userDetails,
                                 null,
                                 userDetails.getAuthorities()
                         );
 
-                authToken.setDetails(
+                auth.setDetails(
                         new WebAuthenticationDetailsSource().buildDetails(request)
                 );
 
-                SecurityContextHolder.getContext().setAuthentication(authToken);
+                SecurityContextHolder.getContext().setAuthentication(auth);
+
+                System.out.println("AUTH OK PARA: " + username);
             }
         }
 
-        // 🔐 continua o fluxo da requisição sempre
         filterChain.doFilter(request, response);
     }
 }
