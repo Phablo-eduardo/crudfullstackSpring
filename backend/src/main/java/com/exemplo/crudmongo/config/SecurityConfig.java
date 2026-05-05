@@ -25,7 +25,26 @@ public class SecurityConfig {
             .csrf(csrf -> csrf.disable())
             .sessionManagement(sm -> sm.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(auth -> auth
+
+                // rotas públicas
                 .requestMatchers("/api/auth/**").permitAll()
+
+                // aluno e professor
+                .requestMatchers(
+                        "/api/cursos/**",
+                        "/api/turmas/**",
+                        "/api/matriculas/**",
+                        "/api/disciplinas/**"
+                ).hasAnyRole("ALUNO", "PROFESSOR")
+
+                // somente professor
+                .requestMatchers(
+                        "/api/avaliacoes/**",
+                        "/api/pessoas/**",
+                        "/api/professores/**"
+                ).hasRole("PROFESSOR")
+
+                // demais rotas exigem autenticação
                 .anyRequest().authenticated()
             )
             .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
