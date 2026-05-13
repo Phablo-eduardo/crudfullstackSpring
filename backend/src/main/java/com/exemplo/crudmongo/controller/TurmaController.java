@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.exemplo.crudmongo.model.Turma;
+import com.exemplo.crudmongo.Model.Turma;
 import com.exemplo.crudmongo.service.TurmaService;
 
 import io.swagger.v3.oas.annotations.parameters.RequestBody;

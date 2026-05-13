@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 
 
 import com.exemplo.crudmongo.service.DisciplinaService;
-import com.exemplo.crudmongo.model.Disciplina;
+import com.exemplo.crudmongo.Model.Disciplina;
 
 import java.util.List;
 

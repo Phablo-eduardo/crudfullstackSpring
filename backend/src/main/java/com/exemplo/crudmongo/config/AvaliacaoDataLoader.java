@@ -6,7 +6,7 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
-import com.exemplo.crudmongo.model.Avaliacao;
+import com.exemplo.crudmongo.Model.Avaliacao;
 import com.exemplo.crudmongo.repository.AvaliacaoRepository;
 import com.github.javafaker.Faker;
 
@@ -34,7 +34,7 @@ public class AvaliacaoDataLoader {
             }
             else
             {
-                System.out.println("ℹ️ Banco de cursos já contém dados, não foi necessário repopular.");
+                System.out.println("ℹ️ Banco de avaliacao já contém dados, não foi necessário repopular.");
             }
         };
     }

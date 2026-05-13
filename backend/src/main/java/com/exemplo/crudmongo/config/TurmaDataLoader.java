@@ -6,7 +6,7 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
-import com.exemplo.crudmongo.model.Turma;
+import com.exemplo.crudmongo.Model.Turma;
 import com.exemplo.crudmongo.repository.TurmaRepository;
 import com.github.javafaker.Faker;
 

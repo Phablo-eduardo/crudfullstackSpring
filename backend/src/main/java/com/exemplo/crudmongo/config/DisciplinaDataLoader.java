@@ -6,7 +6,7 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
-import com.exemplo.crudmongo.model.Disciplina;
+import com.exemplo.crudmongo.Model.Disciplina;
 import com.exemplo.crudmongo.repository.DisciplinaRepository;
 import com.github.javafaker.Faker;
 

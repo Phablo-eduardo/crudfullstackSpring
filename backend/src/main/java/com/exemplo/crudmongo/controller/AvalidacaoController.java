@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.exemplo.crudmongo.model.Avaliacao;
+import com.exemplo.crudmongo.Model.Avaliacao;
 import com.exemplo.crudmongo.service.AvaliacaoService;
 
 import io.swagger.v3.oas.annotations.parameters.RequestBody;

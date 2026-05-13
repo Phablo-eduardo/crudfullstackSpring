@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.exemplo.crudmongo.model.Matricula;
+import com.exemplo.crudmongo.Model.Matricula;
 import com.exemplo.crudmongo.service.MatriculaService;
 
 import io.swagger.v3.oas.annotations.parameters.RequestBody;

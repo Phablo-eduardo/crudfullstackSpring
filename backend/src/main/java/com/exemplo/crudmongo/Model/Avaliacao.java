@@ -1,4 +1,4 @@
-package com.exemplo.crudmongo.model;
+package com.exemplo.crudmongo.Model;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -11,8 +11,8 @@ import jakarta.persistence.Table;
 
 import java.time.LocalDate;
 
-import com.exemplo.crudmongo.model.Pessoa;
-import com.exemplo.crudmongo.model.Disciplina;
+import com.exemplo.crudmongo.Model.Usuario;
+import com.exemplo.crudmongo.Model.Disciplina;
 
 
 
@@ -25,7 +25,7 @@ public class Avaliacao {
     
     @ManyToOne
     @JoinColumn(name = "pessoaId")
-    private Pessoa      pessoa;
+    private Usuario      pessoa;
     
     @ManyToOne
     @JoinColumn(name = "disciplinaId")
@@ -39,8 +39,8 @@ public class Avaliacao {
     {
     }
 
-    public Pessoa       getPessoa() { return pessoa; }
-    public void         setPessoa( Pessoa pessoa ) { this.pessoa = pessoa; }
+    public Usuario       getPessoa() { return pessoa; }
+    public void         setPessoa( Usuario pessoa ) { this.pessoa = pessoa; }
     public Disciplina   getDisciplina() { return disciplina; }
     public void         setDisciplina( Disciplina disciplina ) { this.disciplina = disciplina; }
     public double       getNota() { return nota; }
