@@ -3,22 +3,26 @@
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
                              http://maven.apache.org/xsd/maven-4.0.0.xsd">
+
     <modelVersion>4.0.0</modelVersion>
 
     <!-- =====================================================
-         MICROSERVIÇO: matricula-service
-         Responsabilidade única: gerenciar matrículas
-         Porta: 8081
-         Banco: H2 em memória (matriculadb)
+         MICROSERVIÃ‡O: pessoa-service
+         Responsabilidade Ãºnica: gerenciar pessoas
+         Porta: 8082
+         Banco: H2 em memÃ³ria (pessoadb)
          ===================================================== -->
 
     <groupId>com.exemplo</groupId>
-    <artifactId>matricula-service</artifactId>
+    <artifactId>pessoa-service</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <packaging>jar</packaging>
 
-    <name>matricula-service</name>
-    <description>Microserviço responsável pelo gerenciamento de matrículas</description>
+    <name>pessoa-service</name>
+
+    <description>
+        MicroserviÃ§o responsÃ¡vel pelo gerenciamento de pessoas
+    </description>
 
     <parent>
         <groupId>org.springframework.boot</groupId>
@@ -34,19 +38,20 @@
     </properties>
 
     <dependencies>
+
         <!-- API REST -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
         </dependency>
 
-        <!-- JPA para persistência -->
+        <!-- JPA -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-data-jpa</artifactId>
         </dependency>
 
-        <!-- Banco em memória H2 -->
+        <!-- Banco H2 -->
         <dependency>
             <groupId>com.h2database</groupId>
             <artifactId>h2</artifactId>
@@ -59,14 +64,17 @@
             <artifactId>spring-boot-starter-test</artifactId>
             <scope>test</scope>
         </dependency>
+
     </dependencies>
 
     <build>
         <plugins>
+
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
             </plugin>
+
         </plugins>
     </build>
 
