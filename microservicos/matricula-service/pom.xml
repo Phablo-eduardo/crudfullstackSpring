@@ -6,22 +6,22 @@
 
     <modelVersion>4.0.0</modelVersion>
 
-    <!-- =====================================================
-         MICROSERVIÇO: pessoa-service
-         Responsabilidade única: gerenciar pessoas
-         Porta: 8082
-         Banco: H2 em memória (pessoadb)
-         ===================================================== -->
+        <!-- =====================================================
+            MICROSERVIÇO: matricula-service
+            Responsabilidade única: gerenciar matrículas
+            Porta: 8081
+            Banco: H2 em memória (matriculadb)
+            ===================================================== -->
 
     <groupId>com.exemplo</groupId>
-    <artifactId>pessoa-service</artifactId>
+    <artifactId>matricula-service</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <packaging>jar</packaging>
 
-    <name>pessoa-service</name>
+    <name>matricula-service</name>
 
     <description>
-        Microserviço responsável pelo gerenciamento de pessoas
+        Microserviço responsável pelo gerenciamento de matrículas
     </description>
 
     <parent>
