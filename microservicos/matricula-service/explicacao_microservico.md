@@ -1,4 +1,4 @@
-﻿# 🧩 Microserviços com Spring Boot — Do Monolito ao Universo Distribuído
+# 🧩 Microserviços com Spring Boot — Do Monolito ao Universo Distribuído
 
 > 🌿 Branch: `feature/microservicos`
 > 🎯 Entidade de exemplo: **Matrícula**

@@ -7,8 +7,8 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 /**
- * Carrega dados iniciais no banco H2 ao subir o microserviço.
- * Útil para testes e demonstrações.
+ * Carrega dados iniciais no banco H2 ao subir o microserviï¿½o.
+ * ï¿½til para testes e demonstraï¿½ï¿½es.
  */
 @Configuration
 public class MatriculaDataLoader {
@@ -16,10 +16,10 @@ public class MatriculaDataLoader {
     @Bean
     CommandLineRunner carregarDados(MatriculaRepository repository) {
         return args -> {
-            repository.save(new Matricula(1L, 1L, "2024-01-10", true));
-            repository.save(new Matricula(2L, 1L, "2024-01-12", true));
-            repository.save(new Matricula(1L, 2L, "2024-02-05", true));
-            repository.save(new Matricula(3L, 2L, "2024-02-08", false));
+            repository.save(new Matricula(1L, 1L, "2023-01-01", true));
+            repository.save(new Matricula(2L, 1L, "2024-01-01", true));
+            repository.save(new Matricula(1L, 2L, "2025-01-01", true));
+            repository.save(new Matricula(3L, 2L, "2026-01-01", false));
             System.out.println("? [matricula-service] Dados iniciais carregados.");
         };
     }
