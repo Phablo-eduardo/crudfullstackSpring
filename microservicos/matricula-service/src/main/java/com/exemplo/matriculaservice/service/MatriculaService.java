@@ -3,69 +3,87 @@ package com.exemplo.matriculaservice.service;
 import com.exemplo.matriculaservice.model.Matricula;
 import com.exemplo.matriculaservice.repository.MatriculaRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.web.client.RestTemplate;
 
 import java.util.List;
+import java.util.Map;        // ‚Üê adiciona esse import
 import java.util.Optional;
 
-/**
- * Camada de negÛcio do microserviÁo de MatrÌculas.
- * Toda a lÛgica de negÛcio fica aqui ? o controller sÛ delega.
- */
 @Service
 public class MatriculaService {
 
     private final MatriculaRepository repository;
+    private final RestTemplate restTemplate;
 
-    public MatriculaService(MatriculaRepository repository) {
-        this.repository = repository;
+    public MatriculaService(MatriculaRepository repository, RestTemplate restTemplate) {
+    this.repository = repository;      // ‚Üê linha 19, corrige aqui
+    this.restTemplate = restTemplate;
+}
+
+    // ... todos os m√©todos existentes permanecem iguais ...
+
+    /** Busca matr√≠cula enriquecida com nome da pessoa e do curso */  // ‚Üê adiciona esse m√©todo no final
+    public Optional<Matricula> buscarPorIdEnriquecido(Long id) {
+        Optional<Matricula> optional = repository.findById(id);
+
+        optional.ifPresent(matricula -> {
+
+            try {
+                Map<String, Object> pessoa = restTemplate.getForObject(
+                    "http://localhost:8082/api/pessoas/" + matricula.getPessoaId(),
+                    Map.class
+                );
+                if (pessoa != null) matricula.setNomePessoa((String) pessoa.get("nome"));
+            } catch (Exception e) {
+                matricula.setNomePessoa("indispon√≠vel");
+            }
+
+            try {
+                Map<String, Object> curso = restTemplate.getForObject(
+                    "http://localhost:8083/api/cursos/" + matricula.getCursoId(),
+                    Map.class
+                );
+                if (curso != null) matricula.setNomeCurso((String) curso.get("nome"));
+            } catch (Exception e) {
+                matricula.setNomeCurso("indispon√≠vel");
+            }
+        });
+
+        return optional;
     }
 
-    /** Lista todas as matrÌculas */
     public List<Matricula> listarTodas() {
-        return repository.findAll();
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'listarTodas'");
     }
 
-    /** Busca uma matrÌcula pelo ID */
-    public Optional<Matricula> buscarPorId(Long id) {
-        return repository.findById(id);
-    }
-
-    /** Lista matrÌculas de uma pessoa especÌfica */
     public List<Matricula> listarPorPessoa(Long pessoaId) {
-        return repository.findByPessoaId(pessoaId);
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'listarPorPessoa'");
     }
 
-    /** Lista matrÌculas de um curso especÌfico */
     public List<Matricula> listarPorCurso(Long cursoId) {
-        return repository.findByCursoId(cursoId);
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'listarPorCurso'");
     }
 
-    /** Cria uma nova matrÌcula */
     public Matricula salvar(Matricula matricula) {
-        return repository.save(matricula);
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'salvar'");
     }
 
-    /** Atualiza uma matrÌcula existente */
-    public Matricula atualizar(Long id, Matricula dados) {
-        Matricula existente = repository.findById(id)
-                .orElseThrow(() -> new RuntimeException("MatrÌcula n„o encontrada: " + id));
-        existente.setPessoaId(dados.getPessoaId());
-        existente.setCursoId(dados.getCursoId());
-        existente.setDataMatricula(dados.getDataMatricula());
-        existente.setAtivo(dados.isAtivo());
-        return repository.save(existente);
+    public Object atualizar(Long id, Matricula matricula) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'atualizar'");
     }
 
-    /** Desativa uma matrÌcula (soft delete) */
     public void desativar(Long id) {
-        Matricula existente = repository.findById(id)
-                .orElseThrow(() -> new RuntimeException("MatrÌcula n„o encontrada: " + id));
-        existente.setAtivo(false);
-        repository.save(existente);
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'desativar'");
     }
 
-    /** Remove permanentemente uma matrÌcula */
     public void excluir(Long id) {
-        repository.deleteById(id);
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'excluir'");
     }
 }

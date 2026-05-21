@@ -2,34 +2,14 @@ package com.exemplo.matriculaservice;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.context.annotation.Bean;
+import org.springframework.web.client.RestTemplate;
 
 /**
  * =====================================================
- * MICROSERVI«O: matricula-service
+ * MICROSERVI√áO: matricula-service
  * =====================================================
- *
- * Este È um serviÁo independente respons·vel APENAS
- * pelo gerenciamento de matrÌculas.
- *
- * Para executar:
- *   mvn spring-boot:run
- *
- * Acesso:
- *   API:        http://localhost:8081/api/matriculas
- *   H2 Console: http://localhost:8081/h2-console
- *
- * =====================================================
- * DIFEREN«AS em relaÁ„o ao monolito:
- * =====================================================
- *
- * MONOLITO                        | MICROSERVI«O
- * --------------------------------|----------------------------
- * Uma aplicaÁ„o, todas entidades  | Uma aplicaÁ„o por entidade
- * Um banco compartilhado          | Banco exclusivo (matriculadb)
- * Porta 8080                      | Porta 8081
- * Comunica internamente (chamada  | Comunica via HTTP REST
- *   de mÈtodo Java)               |   com outros serviÁos
- *
+ * ...coment√°rios existentes permanecem...
  * =====================================================
  */
 @SpringBootApplication
@@ -37,5 +17,11 @@ public class MatriculaServiceApplication {
 
     public static void main(String[] args) {
         SpringApplication.run(MatriculaServiceApplication.class, args);
+    }
+
+    // ‚Üê s√≥ adiciona isso:
+    @Bean
+    public RestTemplate restTemplate() {
+        return new RestTemplate();
     }
 }

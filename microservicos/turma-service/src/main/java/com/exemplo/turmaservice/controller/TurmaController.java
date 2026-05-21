@@ -8,10 +8,6 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-/**
- * Controller REST do microservico de turmas.
- * Base URL: http://localhost:8086/api/turmas
- */
 @RestController
 @RequestMapping("/api/turmas")
 @CrossOrigin(origins = "*")
@@ -33,7 +29,6 @@ public class TurmaController {
         return service.listarAtivas();
     }
 
-
     @GetMapping("/nome/{nome}")
     public List<Turma> listarPorNome(@PathVariable String nome) {
         return service.listarPorNome(nome);
@@ -46,6 +41,13 @@ public class TurmaController {
                 .orElse(ResponseEntity.notFound().build());
     }
 
+    @GetMapping("/{id}/detalhes")
+    public ResponseEntity<Turma> buscarComDetalhes(@PathVariable Long id) {
+        return service.buscarPorIdEnriquecido(id)
+                .map(ResponseEntity::ok)
+                .orElse(ResponseEntity.notFound().build());
+    }
+
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public Turma criar(@RequestBody Turma turma) {
@@ -53,8 +55,7 @@ public class TurmaController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Turma> atualizar(@PathVariable Long id,
-                                                   @RequestBody Turma turma) {
+    public ResponseEntity<Turma> atualizar(@PathVariable Long id, @RequestBody Turma turma) {
         try {
             return ResponseEntity.ok(service.atualizar(id, turma));
         } catch (RuntimeException e) {

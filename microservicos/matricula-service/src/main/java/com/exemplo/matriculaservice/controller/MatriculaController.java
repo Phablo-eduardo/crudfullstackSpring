@@ -9,11 +9,11 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 /**
- * Controller REST do microserviço de Matrículas.
+ * Controller REST do microserviï¿½o de Matrï¿½culas.
  *
  * Base URL: http://localhost:8081/api/matriculas
  *
- * Endpoints disponíveis:
+ * Endpoints disponï¿½veis:
  *   GET    /api/matriculas              ? lista todas
  *   GET    /api/matriculas/{id}         ? busca por ID
  *   GET    /api/matriculas/pessoa/{id}  ? lista por pessoa
@@ -33,6 +33,12 @@ public class MatriculaController {
     public MatriculaController(MatriculaService service) {
         this.service = service;
     }
+    @GetMapping("/{id}/detalhes")
+public ResponseEntity<Matricula> buscarComDetalhes(@PathVariable Long id) {
+    return service.buscarPorIdEnriquecido(id)
+            .map(ResponseEntity::ok)
+            .orElse(ResponseEntity.notFound().build());
+}
 
     @GetMapping
     public List<Matricula> listarTodas() {
@@ -41,7 +47,7 @@ public class MatriculaController {
 
     @GetMapping("/{id}")
     public ResponseEntity<Matricula> buscarPorId(@PathVariable Long id) {
-        return service.buscarPorId(id)
+        return service.buscarPorIdEnriquecido(id)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
@@ -63,7 +69,7 @@ public class MatriculaController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Matricula> atualizar(@PathVariable Long id,
+    public ResponseEntity<Object> atualizar(@PathVariable Long id,
                                                @RequestBody Matricula matricula) {
         try {
             return ResponseEntity.ok(service.atualizar(id, matricula));

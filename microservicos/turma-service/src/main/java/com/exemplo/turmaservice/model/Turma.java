@@ -2,9 +2,6 @@ package com.exemplo.turmaservice.model;
 
 import jakarta.persistence.*;
 
-/**
- * Entidade Turma pertence exclusivamente a este microservico.
- */
 @Entity
 @Table(name = "turma")
 public class Turma {
@@ -19,6 +16,12 @@ public class Turma {
     private Long disciplinaId;
     private Long professorId;
     private boolean ativo;
+
+    @Transient
+    private String nomeCurso;
+
+    @Transient
+    private String nomeProfessor;
 
     public Turma() {}
 
@@ -45,4 +48,8 @@ public class Turma {
     public void setProfessorId(Long professorId) { this.professorId = professorId; }
     public boolean isAtivo() { return ativo; }
     public void setAtivo(boolean ativo) { this.ativo = ativo; }
+    public String getNomeCurso() { return nomeCurso; }
+    public void setNomeCurso(String nomeCurso) { this.nomeCurso = nomeCurso; }
+    public String getNomeProfessor() { return nomeProfessor; }
+    public void setNomeProfessor(String nomeProfessor) { this.nomeProfessor = nomeProfessor; }
 }

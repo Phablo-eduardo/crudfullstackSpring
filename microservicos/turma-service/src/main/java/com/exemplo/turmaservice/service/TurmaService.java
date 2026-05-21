@@ -3,21 +3,21 @@ package com.exemplo.turmaservice.service;
 import com.exemplo.turmaservice.model.Turma;
 import com.exemplo.turmaservice.repository.TurmaRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.web.client.RestTemplate;
 
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
-/**
- * Camada de negocio do microservico de turmas.
- */
 @Service
 public class TurmaService {
 
-
     private final TurmaRepository repository;
+    private final RestTemplate restTemplate;
 
-    public TurmaService(TurmaRepository repository) {
+    public TurmaService(TurmaRepository repository, RestTemplate restTemplate) {
         this.repository = repository;
+        this.restTemplate = restTemplate;
     }
 
     public List<Turma> listarTodas() {
@@ -61,5 +61,34 @@ public class TurmaService {
 
     public void excluir(Long id) {
         repository.deleteById(id);
+    }
+
+    public Optional<Turma> buscarPorIdEnriquecido(Long id) {
+        Optional<Turma> optional = repository.findById(id);
+
+        optional.ifPresent(turma -> {
+
+            try {
+                Map<String, Object> curso = restTemplate.getForObject(
+                    "http://localhost:8083/api/cursos/" + turma.getCursoId(),
+                    Map.class
+                );
+                if (curso != null) turma.setNomeCurso((String) curso.get("nome"));
+            } catch (Exception e) {
+                turma.setNomeCurso("indisponível");
+            }
+
+            try {
+                Map<String, Object> professor = restTemplate.getForObject(
+                    "http://localhost:8085/api/professores/" + turma.getProfessorId(),
+                    Map.class
+                );
+                if (professor != null) turma.setNomeProfessor((String) professor.get("nome"));
+            } catch (Exception e) {
+                turma.setNomeProfessor("indisponível");
+            }
+        });
+
+        return optional;
     }
 }
