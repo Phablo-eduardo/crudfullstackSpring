@@ -1,54 +1,77 @@
 package com.exemplo.matriculaservice.service;
 
+import com.exemplo.matriculaservice.dto.MatriculaDetalhadaDTO;
 import com.exemplo.matriculaservice.model.Matricula;
 import com.exemplo.matriculaservice.repository.MatriculaRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.web.client.HttpClientErrorException;
+import org.springframework.web.client.RestClientException;
+import org.springframework.web.client.RestTemplate;
 
+import java.util.Map;
 import java.util.List;
 import java.util.Optional;
 
 /**
- * Camada de negócio do microserviço de Matrículas.
- * Toda a lógica de negócio fica aqui ? o controller só delega.
+ * Camada de negï¿½cio do microserviï¿½o de Matrï¿½culas.
+ * Toda a lï¿½gica de negï¿½cio fica aqui ? o controller sï¿½ delega.
  */
 @Service
 public class MatriculaService {
 
     private final MatriculaRepository repository;
+    private final RestTemplate restTemplate;
 
-    public MatriculaService(MatriculaRepository repository) {
+    public MatriculaService(MatriculaRepository repository, RestTemplate restTemplate) {
         this.repository = repository;
+        this.restTemplate = restTemplate;
     }
 
-    /** Lista todas as matrículas */
+    /** Lista todas as matrï¿½culas */
     public List<Matricula> listarTodas() {
         return repository.findAll();
     }
 
-    /** Busca uma matrícula pelo ID */
+    /** Busca uma matrï¿½cula pelo ID */
     public Optional<Matricula> buscarPorId(Long id) {
         return repository.findById(id);
     }
 
-    /** Lista matrículas de uma pessoa específica */
+    /** Monta a resposta detalhada com nome da pessoa e nome do curso */
+    public MatriculaDetalhadaDTO montarDetalhada(Matricula matricula) {
+        String nomePessoa = buscarNomePessoa(matricula.getPessoaId());
+        String nomeCurso = buscarNomeCurso(matricula.getCursoId());
+
+        return new MatriculaDetalhadaDTO(
+                matricula.getId(),
+                matricula.getPessoaId(),
+                nomePessoa,
+                matricula.getCursoId(),
+                nomeCurso,
+                matricula.getDataMatricula(),
+                matricula.isAtivo()
+        );
+    }
+
+    /** Lista matrï¿½culas de uma pessoa especï¿½fica */
     public List<Matricula> listarPorPessoa(Long pessoaId) {
         return repository.findByPessoaId(pessoaId);
     }
 
-    /** Lista matrículas de um curso específico */
+    /** Lista matrï¿½culas de um curso especï¿½fico */
     public List<Matricula> listarPorCurso(Long cursoId) {
         return repository.findByCursoId(cursoId);
     }
 
-    /** Cria uma nova matrícula */
+    /** Cria uma nova matrï¿½cula */
     public Matricula salvar(Matricula matricula) {
         return repository.save(matricula);
     }
 
-    /** Atualiza uma matrícula existente */
+    /** Atualiza uma matrï¿½cula existente */
     public Matricula atualizar(Long id, Matricula dados) {
         Matricula existente = repository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Matrícula não encontrada: " + id));
+                .orElseThrow(() -> new RuntimeException("Matrï¿½cula nï¿½o encontrada: " + id));
         existente.setPessoaId(dados.getPessoaId());
         existente.setCursoId(dados.getCursoId());
         existente.setDataMatricula(dados.getDataMatricula());
@@ -56,16 +79,42 @@ public class MatriculaService {
         return repository.save(existente);
     }
 
-    /** Desativa uma matrícula (soft delete) */
+    /** Desativa uma matrï¿½cula (soft delete) */
     public void desativar(Long id) {
         Matricula existente = repository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Matrícula não encontrada: " + id));
+                .orElseThrow(() -> new RuntimeException("Matrï¿½cula nï¿½o encontrada: " + id));
         existente.setAtivo(false);
         repository.save(existente);
     }
 
-    /** Remove permanentemente uma matrícula */
+    /** Remove permanentemente uma matrï¿½cula */
     public void excluir(Long id) {
         repository.deleteById(id);
+    }
+
+    private String buscarNomePessoa(Long pessoaId) {
+        return buscarNomeCampo("http://localhost:8082/api/pessoas/" + pessoaId);
+    }
+
+    private String buscarNomeCurso(Long cursoId) {
+        return buscarNomeCampo("http://localhost:8083/api/cursos/" + cursoId);
+    }
+
+    private String buscarNomeCampo(String url) {
+        try {
+            Map<?, ?> resposta = restTemplate.getForObject(url, Map.class);
+            if (resposta == null) {
+                return "indisponÃ­vel";
+            }
+
+            Object nome = resposta.get("nome");
+            return nome != null ? nome.toString() : "indisponÃ­vel";
+        } catch (HttpClientErrorException.NotFound e) {
+            return "indisponÃ­vel";
+        } catch (RestClientException e) {
+            // Fallback: retorna "indisponÃ­vel" em vez de propagar a exceÃ§Ã£o
+            // Assim o matricula-service nÃ£o cai quando pessoa/curso-service estÃ£o offline
+            return "indisponÃ­vel";
+        }
     }
 }
