@@ -26,6 +26,17 @@ public class RegisterController {
         return service.findAllRegisters();
     }
 
+    @GetMapping("/example")
+    public Register example() {
+        Register sample = new Register();
+        sample.setUserId(1L);
+        sample.setCourseId(1L);
+        sample.setInitDate(java.time.LocalDateTime.now());
+        sample.setEndDate(java.time.LocalDateTime.now().plusMonths(4));
+        sample.setActive(true);
+        return sample;
+    }
+
     @PostMapping
     public Register save(@RequestBody Register register) {
         return service.saveRegister(register);

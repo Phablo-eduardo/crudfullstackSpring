@@ -26,6 +26,15 @@ public class CourseController {
         return service.findAllCourses();
     }
 
+    @GetMapping("/example")
+    public Course example() {
+        Course sample = new Course();
+        sample.setName("Computer Science 101");
+        sample.setAcademicHours(60);
+        sample.setActive(true);
+        return sample;
+    }
+
     @PostMapping
     public Course save(@RequestBody Course course) {
         return service.saveCourse(course);
