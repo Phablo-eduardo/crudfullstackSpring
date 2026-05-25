@@ -4,6 +4,7 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Bean;
 
 import org.springframework.boot.web.servlet.FilterRegistrationBean;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
@@ -29,12 +30,37 @@ public class SecurityConfig {
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers("/api/auth/**").permitAll()
                 .requestMatchers("/database/**").permitAll()
-                .requestMatchers("/api/users/**", "/api/user/**").permitAll()
-                .requestMatchers("/api/courses/**", "/api/course/**").permitAll()
-                .requestMatchers("/api/disciplines/**", "/api/discipline/**").permitAll()
-                .requestMatchers("/api/registers/**", "/api/register/**").permitAll()
-                .requestMatchers("/api/examinations/**", "/api/examination/**").permitAll()
-                .requestMatchers("/api/grades/**", "/api/grade/**").permitAll()
+                
+                
+                .requestMatchers(HttpMethod.GET, "/api/courses/**", "/api/course/**").permitAll()
+                .requestMatchers(HttpMethod.POST, "/api/courses/**", "/api/course/**").hasAnyRole("ADMIN", "PROFESSOR")
+                .requestMatchers(HttpMethod.PUT, "/api/courses/**", "/api/course/**").hasAnyRole("ADMIN", "PROFESSOR")
+                .requestMatchers(HttpMethod.DELETE, "/api/courses/**", "/api/course/**").hasAnyRole("ADMIN", "PROFESSOR")
+                
+                .requestMatchers(HttpMethod.GET, "/api/disciplines/**", "/api/discipline/**").permitAll()
+                .requestMatchers(HttpMethod.POST, "/api/disciplines/**", "/api/discipline/**").hasRole("ADMIN")
+                .requestMatchers(HttpMethod.PUT, "/api/disciplines/**", "/api/discipline/**").hasRole("ADMIN")
+                .requestMatchers(HttpMethod.DELETE, "/api/disciplines/**", "/api/discipline/**").hasRole("ADMIN")
+                
+                .requestMatchers(HttpMethod.GET, "/api/registers/**", "/api/register/**").hasAnyRole("ADMIN", "STUDENT")
+                .requestMatchers(HttpMethod.POST, "/api/registers/**", "/api/register/**").hasRole("STUDENT")
+                .requestMatchers(HttpMethod.PUT, "/api/registers/**", "/api/register/**").hasAnyRole("ADMIN", "STUDENT")
+                .requestMatchers(HttpMethod.DELETE, "/api/registers/**", "/api/register/**").hasRole("ADMIN")
+                
+                .requestMatchers(HttpMethod.GET, "/api/examinations/**", "/api/examination/**").authenticated()
+                .requestMatchers(HttpMethod.POST, "/api/examinations/**", "/api/examination/**").hasAnyRole("ADMIN", "PROFESSOR")
+                .requestMatchers(HttpMethod.PUT, "/api/examinations/**", "/api/examination/**").hasAnyRole("ADMIN", "PROFESSOR")
+                .requestMatchers(HttpMethod.DELETE, "/api/examinations/**", "/api/examination/**").hasAnyRole("ADMIN", "PROFESSOR")
+                
+                .requestMatchers(HttpMethod.GET, "/api/grades/**", "/api/grade/**").hasAnyRole("ADMIN", "PROFESSOR")
+                .requestMatchers(HttpMethod.POST, "/api/grades/**", "/api/grade/**").hasAnyRole("ADMIN", "PROFESSOR")
+                .requestMatchers(HttpMethod.PUT, "/api/grades/**", "/api/grade/**").hasAnyRole("ADMIN", "PROFESSOR")
+                .requestMatchers(HttpMethod.DELETE, "/api/grades/**", "/api/grade/**").hasAnyRole("ADMIN", "PROFESSOR")
+                
+                .requestMatchers(HttpMethod.GET, "/api/users/**", "/api/user/**").hasRole("ADMIN")
+                .requestMatchers(HttpMethod.POST, "/api/users/**", "/api/user/**").hasRole("ADMIN")
+                .requestMatchers(HttpMethod.PUT, "/api/users/**", "/api/user/**").hasRole("ADMIN")
+                .requestMatchers(HttpMethod.DELETE, "/api/users/**", "/api/user/**").hasRole("ADMIN")
                 .anyRequest().authenticated()
             )
             .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
