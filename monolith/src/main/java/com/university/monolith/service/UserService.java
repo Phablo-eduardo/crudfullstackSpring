@@ -32,6 +32,11 @@ public class UserService implements UserDetailsService {
         return repository.save(user);
     }
 
+    public Users findByUsername(String username) {
+        return repository.findByUsername(username)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+    }
+
     public Users updateUser(@PathVariable Long id, @RequestBody Users user) {
         return repository.findById(id).map(u -> {
             u.setName(user.getName());

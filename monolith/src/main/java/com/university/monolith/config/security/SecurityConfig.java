@@ -3,7 +3,6 @@ package com.university.monolith.config.security;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Bean;
 
-import org.springframework.http.HttpMethod;
 import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -28,12 +27,14 @@ public class SecurityConfig {
             .headers(headers -> headers.frameOptions(frame -> frame.disable()))
             .sessionManagement(sm -> sm.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/api/auth/login").permitAll()
+                .requestMatchers("/api/auth/**").permitAll()
                 .requestMatchers("/database/**").permitAll()
                 .requestMatchers("/api/users/**", "/api/user/**").permitAll()
                 .requestMatchers("/api/courses/**", "/api/course/**").permitAll()
                 .requestMatchers("/api/disciplines/**", "/api/discipline/**").permitAll()
                 .requestMatchers("/api/registers/**", "/api/register/**").permitAll()
+                .requestMatchers("/api/examinations/**", "/api/examination/**").permitAll()
+                .requestMatchers("/api/grades/**", "/api/grade/**").permitAll()
                 .anyRequest().authenticated()
             )
             .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
