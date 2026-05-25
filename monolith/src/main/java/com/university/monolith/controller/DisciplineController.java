@@ -26,6 +26,14 @@ public class DisciplineController {
         return service.findAllDisciplines();
     }
 
+    @GetMapping("/example")
+    public Discipline example() {
+        Discipline sample = new Discipline();
+        sample.setName("Software Engineering");
+        sample.setActive(true);
+        return sample;
+    }
+
     @PostMapping
     public Discipline save(@RequestBody Discipline discipline) {
         return service.saveDiscipline(discipline);
