@@ -1,0 +1,43 @@
+package com.university.monolith.controller;
+
+import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import com.university.monolith.service.CourseService;
+import com.university.monolith.model.Course;
+import java.util.List;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestBody;
+
+@RestController
+@RequestMapping(value = { "/api/courses", "/api/course" })
+public class CourseController {
+    private final CourseService service;
+
+    public CourseController(CourseService courseService) {
+        this.service = courseService;
+    }
+
+    @GetMapping
+    public List<Course> findAll() {
+        return service.findAllCourses();
+    }
+
+    @PostMapping
+    public Course save(@RequestBody Course course) {
+        return service.saveCourse(course);
+    }
+
+    @PutMapping("/{id}")
+    public Course update(@PathVariable Long id, @RequestBody Course course) {
+        return service.updateCourse(id, course);
+    }
+
+    @DeleteMapping("/{id}")
+    public void deleteById(@PathVariable Long id) {
+        service.deleteByIdCourse(id);
+    }
+}
