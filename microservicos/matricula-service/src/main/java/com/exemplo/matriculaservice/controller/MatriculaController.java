@@ -8,21 +8,6 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-/**
- * Controller REST do microservi�o de Matr�culas.
- *
- * Base URL: http://localhost:8081/api/matriculas
- *
- * Endpoints dispon�veis:
- *   GET    /api/matriculas              ? lista todas
- *   GET    /api/matriculas/{id}         ? busca por ID
- *   GET    /api/matriculas/pessoa/{id}  ? lista por pessoa
- *   GET    /api/matriculas/curso/{id}   ? lista por curso
- *   POST   /api/matriculas              ? cria nova
- *   PUT    /api/matriculas/{id}         ? atualiza
- *   PATCH  /api/matriculas/{id}/desativar ? desativa (soft delete)
- *   DELETE /api/matriculas/{id}         ? remove permanentemente
- */
 @RestController
 @RequestMapping("/api/matriculas")
 @CrossOrigin(origins = "*")
@@ -33,12 +18,6 @@ public class MatriculaController {
     public MatriculaController(MatriculaService service) {
         this.service = service;
     }
-    @GetMapping("/{id}/detalhes")
-public ResponseEntity<Matricula> buscarComDetalhes(@PathVariable Long id) {
-    return service.buscarPorIdEnriquecido(id)
-            .map(ResponseEntity::ok)
-            .orElse(ResponseEntity.notFound().build());
-}
 
     @GetMapping
     public List<Matricula> listarTodas() {
@@ -47,9 +26,16 @@ public ResponseEntity<Matricula> buscarComDetalhes(@PathVariable Long id) {
 
     @GetMapping("/{id}")
     public ResponseEntity<Matricula> buscarPorId(@PathVariable Long id) {
+        return service.buscarPorId(id)
+                .map(ResponseEntity::ok)
+                .orElseThrow(() -> new RuntimeException("Matrícula não encontrada: " + id));
+    }
+
+    @GetMapping("/{id}/detalhes")
+    public ResponseEntity<Matricula> buscarComDetalhes(@PathVariable Long id) {
         return service.buscarPorIdEnriquecido(id)
                 .map(ResponseEntity::ok)
-                .orElse(ResponseEntity.notFound().build());
+                .orElseThrow(() -> new RuntimeException("Matrícula não encontrada: " + id));
     }
 
     @GetMapping("/pessoa/{pessoaId}")
@@ -69,7 +55,7 @@ public ResponseEntity<Matricula> buscarComDetalhes(@PathVariable Long id) {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Object> atualizar(@PathVariable Long id,
+    public ResponseEntity<Matricula> atualizar(@PathVariable Long id,
                                                @RequestBody Matricula matricula) {
         try {
             return ResponseEntity.ok(service.atualizar(id, matricula));

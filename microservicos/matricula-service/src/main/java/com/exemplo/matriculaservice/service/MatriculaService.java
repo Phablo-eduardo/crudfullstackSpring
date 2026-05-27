@@ -6,7 +6,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
 
 import java.util.List;
-import java.util.Map;        // ← adiciona esse import
+import java.util.Map;
 import java.util.Optional;
 
 @Service
@@ -16,13 +16,51 @@ public class MatriculaService {
     private final RestTemplate restTemplate;
 
     public MatriculaService(MatriculaRepository repository, RestTemplate restTemplate) {
-    this.repository = repository;      // ← linha 19, corrige aqui
-    this.restTemplate = restTemplate;
-}
+        this.repository = repository;
+        this.restTemplate = restTemplate;
+    }
 
-    // ... todos os métodos existentes permanecem iguais ...
+    public List<Matricula> listarTodas() {
+        return repository.findAll();
+    }
 
-    /** Busca matrícula enriquecida com nome da pessoa e do curso */  // ← adiciona esse método no final
+    public Optional<Matricula> buscarPorId(Long id) {
+        return repository.findById(id);
+    }
+
+    public List<Matricula> listarPorPessoa(Long pessoaId) {
+        return repository.findByPessoaId(pessoaId);
+    }
+
+    public List<Matricula> listarPorCurso(Long cursoId) {
+        return repository.findByCursoId(cursoId);
+    }
+
+    public Matricula salvar(Matricula matricula) {
+        return repository.save(matricula);
+    }
+
+    public Matricula atualizar(Long id, Matricula dados) {
+        Matricula existente = repository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Matrícula não encontrada: " + id));
+        existente.setPessoaId(dados.getPessoaId());
+        existente.setCursoId(dados.getCursoId());
+        existente.setDataMatricula(dados.getDataMatricula());
+        existente.setAtivo(dados.isAtivo());
+        return repository.save(existente);
+    }
+
+    public void desativar(Long id) {
+        Matricula existente = repository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Matrícula não encontrada: " + id));
+        existente.setAtivo(false);
+        repository.save(existente);
+    }
+
+    public void excluir(Long id) {
+        repository.deleteById(id);
+    }
+
     public Optional<Matricula> buscarPorIdEnriquecido(Long id) {
         Optional<Matricula> optional = repository.findById(id);
 
@@ -33,7 +71,9 @@ public class MatriculaService {
                     "http://localhost:8082/api/pessoas/" + matricula.getPessoaId(),
                     Map.class
                 );
-                if (pessoa != null) matricula.setNomePessoa((String) pessoa.get("nome"));
+                matricula.setNomePessoa(
+                    pessoa != null ? (String) pessoa.get("nome") : "indisponível"
+                );
             } catch (Exception e) {
                 matricula.setNomePessoa("indisponível");
             }
@@ -43,47 +83,14 @@ public class MatriculaService {
                     "http://localhost:8083/api/cursos/" + matricula.getCursoId(),
                     Map.class
                 );
-                if (curso != null) matricula.setNomeCurso((String) curso.get("nome"));
+                matricula.setNomeCurso(
+                    curso != null ? (String) curso.get("nome") : "indisponível"
+                );
             } catch (Exception e) {
                 matricula.setNomeCurso("indisponível");
             }
         });
 
         return optional;
-    }
-
-    public List<Matricula> listarTodas() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'listarTodas'");
-    }
-
-    public List<Matricula> listarPorPessoa(Long pessoaId) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'listarPorPessoa'");
-    }
-
-    public List<Matricula> listarPorCurso(Long cursoId) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'listarPorCurso'");
-    }
-
-    public Matricula salvar(Matricula matricula) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'salvar'");
-    }
-
-    public Object atualizar(Long id, Matricula matricula) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'atualizar'");
-    }
-
-    public void desativar(Long id) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'desativar'");
-    }
-
-    public void excluir(Long id) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'excluir'");
     }
 }
