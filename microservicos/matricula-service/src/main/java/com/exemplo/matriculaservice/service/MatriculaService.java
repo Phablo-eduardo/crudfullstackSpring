@@ -2,6 +2,7 @@ package com.exemplo.matriculaservice.service;
 
 import com.exemplo.matriculaservice.model.Matricula;
 import com.exemplo.matriculaservice.repository.MatriculaRepository;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
 
@@ -14,6 +15,12 @@ public class MatriculaService {
 
     private final MatriculaRepository repository;
     private final RestTemplate restTemplate;
+
+    @Value("${pessoa.service.url:http://localhost:8082}")
+    private String pessoaServiceUrl;
+
+    @Value("${curso.service.url:http://localhost:8083}")
+    private String cursoServiceUrl;
 
     public MatriculaService(MatriculaRepository repository, RestTemplate restTemplate) {
         this.repository = repository;
@@ -68,7 +75,7 @@ public class MatriculaService {
 
             try {
                 Map<String, Object> pessoa = restTemplate.getForObject(
-                    "http://localhost:8082/api/pessoas/" + matricula.getPessoaId(),
+                    pessoaServiceUrl + "/api/pessoas/" + matricula.getPessoaId(),
                     Map.class
                 );
                 matricula.setNomePessoa(
@@ -80,7 +87,7 @@ public class MatriculaService {
 
             try {
                 Map<String, Object> curso = restTemplate.getForObject(
-                    "http://localhost:8083/api/cursos/" + matricula.getCursoId(),
+                    cursoServiceUrl + "/api/cursos/" + matricula.getCursoId(),
                     Map.class
                 );
                 matricula.setNomeCurso(
