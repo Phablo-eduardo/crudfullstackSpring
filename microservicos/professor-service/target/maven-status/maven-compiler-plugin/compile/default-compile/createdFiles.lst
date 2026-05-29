@@ -1,0 +1,6 @@
+com\exemplo\professorservice\controller\ProfessorController.class
+com\exemplo\professorservice\service\ProfessorService.class
+com\exemplo\professorservice\ProfessorServiceApplication.class
+com\exemplo\professorservice\model\Professor.class
+com\exemplo\professorservice\repository\ProfessorRepository.class
+com\exemplo\professorservice\config\ProfessorDataLoader.class
