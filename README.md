@@ -1,3 +1,52 @@
+# O que está sendo feito nesta branch (feature/auth-jwt)?
+
+### Objetivo
+Implementar autenticação baseada em JWT (JSON Web Token) e controle de acesso por roles, garantindo segurança nas APIs e diferenciação de permissões entre usuários.
+
+---
+
+### Principais mudanças
+- Implementação de endpoints de login/autenticação que geram tokens JWT.
+- Adição de filtros de autenticação e autorização no backend.
+- Uso de roles/perfis para restringir acesso a endpoints (ex: @PreAuthorize).
+- Configuração de segurança no Spring Security para proteger rotas.
+
+---
+
+### Diagrama Conceitual (Fluxo JWT)
+```mermaid
+sequenceDiagram
+    participant User
+    participant API
+    participant Auth
+    User->>API: POST /login (credenciais)
+    API->>Auth: Valida usuário/senha
+    Auth-->>API: JWT Token
+    API-->>User: JWT Token
+    User->>API: Requisição protegida (com JWT)
+    API->>Auth: Valida JWT
+    Auth-->>API: OK/Permissão
+    API-->>User: Dados protegidos
+```
+
+---
+
+### Fluxo de execução
+1. O usuário faz login e recebe um JWT válido.
+2. Para acessar endpoints protegidos, o JWT deve ser enviado no header Authorization.
+3. O backend valida o token e verifica as roles/permissões do usuário.
+4. Apenas usuários autenticados e autorizados acessam rotas protegidas.
+
+---
+
+### Vantagens da abordagem
+- Segurança robusta e baseada em padrões de mercado.
+- Facilidade de integração com frontends e outros sistemas.
+- Permite granularidade no controle de acesso por perfil/role.
+
+---
+
+> Para exemplos de uso, consulte os endpoints de autenticação e a configuração de segurança do projeto.
 # Backend Spring Boot
 
 CRUD com MongoDB Atlas
