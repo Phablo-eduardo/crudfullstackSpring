@@ -1,24 +1,28 @@
 package com.exemplo.matriculaservice.repository;
 
-import com.exemplo.matriculaservice.model.Matricula;
+import java.util.List;
+
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
-import java.util.List;
+import com.exemplo.matriculaservice.model.Matricula;
 
 /**
- * Repositório JPA do microserviço de Matrículas.
- * Herda todos os métodos CRUD de JpaRepository.
+ * Repositï¿½rio JPA do microserviï¿½o de Matrï¿½culas.
+ * Herda todos os mï¿½todos CRUD de JpaRepository.
  */
 @Repository
 public interface MatriculaRepository extends JpaRepository<Matricula, Long> {
 
-    // Consulta customizada: buscar todas as matrículas de uma pessoa
+    // Consulta customizada: buscar todas as matrï¿½culas de uma pessoa
     List<Matricula> findByPessoaId(Long pessoaId);
 
-    // Consulta customizada: buscar todas as matrículas de um curso
+    // Consulta customizada: buscar todas as matrculas por data de matrcula
+    List<Matricula> findByDataMatricula(String dataMatricula);
+
+    // Consulta customizada: buscar todas as matrculas de um curso
     List<Matricula> findByCursoId(Long cursoId);
 
-    // Consulta customizada: buscar matrículas ativas
+    // Consulta customizada: buscar matrculas ativas
     List<Matricula> findByAtivo(boolean ativo);
 }

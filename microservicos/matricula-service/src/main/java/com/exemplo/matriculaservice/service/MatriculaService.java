@@ -1,71 +1,108 @@
 package com.exemplo.matriculaservice.service;
 
-import com.exemplo.matriculaservice.model.Matricula;
-import com.exemplo.matriculaservice.repository.MatriculaRepository;
-import org.springframework.stereotype.Service;
-
 import java.util.List;
 import java.util.Optional;
 
-/**
- * Camada de negócio do microserviço de Matrículas.
- * Toda a lógica de negócio fica aqui ? o controller só delega.
- */
+import org.springframework.stereotype.Service;
+import org.springframework.web.client.RestTemplate;
+
+import com.exemplo.matriculaservice.dto.CursoDto;
+import com.exemplo.matriculaservice.dto.MatriculaDetalhadaDto;
+import com.exemplo.matriculaservice.dto.PessoaDto;
+import com.exemplo.matriculaservice.model.Matricula;
+import com.exemplo.matriculaservice.repository.MatriculaRepository;
+
 @Service
 public class MatriculaService {
 
     private final MatriculaRepository repository;
+    private final RestTemplate restTemplate;
 
-    public MatriculaService(MatriculaRepository repository) {
+    public MatriculaService(
+            MatriculaRepository repository,
+            RestTemplate restTemplate) {
+
         this.repository = repository;
+        this.restTemplate = restTemplate;
     }
 
-    /** Lista todas as matrículas */
     public List<Matricula> listarTodas() {
         return repository.findAll();
     }
 
-    /** Busca uma matrícula pelo ID */
     public Optional<Matricula> buscarPorId(Long id) {
         return repository.findById(id);
     }
 
-    /** Lista matrículas de uma pessoa específica */
     public List<Matricula> listarPorPessoa(Long pessoaId) {
         return repository.findByPessoaId(pessoaId);
     }
 
-    /** Lista matrículas de um curso específico */
     public List<Matricula> listarPorCurso(Long cursoId) {
         return repository.findByCursoId(cursoId);
     }
 
-    /** Cria uma nova matrícula */
     public Matricula salvar(Matricula matricula) {
         return repository.save(matricula);
     }
 
-    /** Atualiza uma matrícula existente */
     public Matricula atualizar(Long id, Matricula dados) {
+
         Matricula existente = repository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Matrícula não encontrada: " + id));
+                .orElseThrow(() ->
+                        new RuntimeException(
+                                "MatrÃ­cula nÃ£o encontrada: " + id
+                        ));
+
         existente.setPessoaId(dados.getPessoaId());
         existente.setCursoId(dados.getCursoId());
         existente.setDataMatricula(dados.getDataMatricula());
         existente.setAtivo(dados.isAtivo());
+
         return repository.save(existente);
     }
 
-    /** Desativa uma matrícula (soft delete) */
     public void desativar(Long id) {
+
         Matricula existente = repository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Matrícula não encontrada: " + id));
+                .orElseThrow(() ->
+                        new RuntimeException(
+                                "MatrÃ­cula nÃ£o encontrada: " + id
+                        ));
+
         existente.setAtivo(false);
+
         repository.save(existente);
     }
 
-    /** Remove permanentemente uma matrícula */
     public void excluir(Long id) {
         repository.deleteById(id);
     }
+
+    public MatriculaDetalhadaDto buscarDetalhada(Long id) {
+
+        Matricula matricula = repository.findById(id)
+                .orElseThrow(() -> new RuntimeException("MatrÃ­cula nÃ£o encontrada"));
+
+        PessoaDto pessoa = restTemplate.getForObject(
+                "http://localhost:8082/api/pessoas/" + matricula.getPessoaId(),
+                PessoaDto.class);
+
+        CursoDto curso = restTemplate.getForObject(
+                "http://localhost:8083/api/cursos/" + matricula.getCursoId(),
+                CursoDto.class);
+
+        MatriculaDetalhadaDto dto = new MatriculaDetalhadaDto();
+
+        dto.setId(matricula.getId());
+        dto.setPessoaId(matricula.getPessoaId());
+        dto.setNomePessoa(pessoa.getNome());
+        dto.setCursoId(matricula.getCursoId());
+        dto.setNomeCurso(curso.getNome());
+        dto.setDataMatricula(matricula.getDataMatricula());
+        dto.setAtivo(matricula.isAtivo());
+
+        return dto;
+    }
+
 }

@@ -1,90 +1,77 @@
 package com.exemplo.matriculaservice.controller;
 
-import com.exemplo.matriculaservice.model.Matricula;
-import com.exemplo.matriculaservice.service.MatriculaService;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
-
 import java.util.List;
 
-/**
- * Controller REST do microserviço de Matrículas.
- *
- * Base URL: http://localhost:8081/api/matriculas
- *
- * Endpoints disponíveis:
- *   GET    /api/matriculas              ? lista todas
- *   GET    /api/matriculas/{id}         ? busca por ID
- *   GET    /api/matriculas/pessoa/{id}  ? lista por pessoa
- *   GET    /api/matriculas/curso/{id}   ? lista por curso
- *   POST   /api/matriculas              ? cria nova
- *   PUT    /api/matriculas/{id}         ? atualiza
- *   PATCH  /api/matriculas/{id}/desativar ? desativa (soft delete)
- *   DELETE /api/matriculas/{id}         ? remove permanentemente
- */
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.exemplo.matriculaservice.dto.MatriculaDetalhadaDto;
+import com.exemplo.matriculaservice.model.Matricula;
+import com.exemplo.matriculaservice.service.MatriculaService;
+
 @RestController
-@RequestMapping("/api/matriculas")
-@CrossOrigin(origins = "*")
+@RequestMapping("/matriculas")
+@CrossOrigin("*")
 public class MatriculaController {
 
-    private final MatriculaService service;
-
-    public MatriculaController(MatriculaService service) {
-        this.service = service;
-    }
+    @Autowired
+    private MatriculaService service;
 
     @GetMapping
-    public List<Matricula> listarTodas() {
+    public List<Matricula> listar() {
         return service.listarTodas();
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Matricula> buscarPorId(@PathVariable Long id) {
+    public ResponseEntity<Matricula> buscarPorId(
+            @PathVariable Long id) {
+
         return service.buscarPorId(id)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
 
-    @GetMapping("/pessoa/{pessoaId}")
-    public List<Matricula> listarPorPessoa(@PathVariable Long pessoaId) {
-        return service.listarPorPessoa(pessoaId);
-    }
+    @GetMapping("/{id}/detalhada")
+    public ResponseEntity<MatriculaDetalhadaDto> buscarDetalhada(
+            @PathVariable Long id) {
 
-    @GetMapping("/curso/{cursoId}")
-    public List<Matricula> listarPorCurso(@PathVariable Long cursoId) {
-        return service.listarPorCurso(cursoId);
+        return ResponseEntity.ok(
+                service.buscarDetalhada(id)
+        );
     }
 
     @PostMapping
-    @ResponseStatus(HttpStatus.CREATED)
-    public Matricula criar(@RequestBody Matricula matricula) {
+    public Matricula salvar(
+            @RequestBody Matricula matricula) {
+
         return service.salvar(matricula);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Matricula> atualizar(@PathVariable Long id,
-                                               @RequestBody Matricula matricula) {
-        try {
-            return ResponseEntity.ok(service.atualizar(id, matricula));
-        } catch (RuntimeException e) {
-            return ResponseEntity.notFound().build();
-        }
-    }
+    public ResponseEntity<Matricula> atualizar(
+            @PathVariable Long id,
+            @RequestBody Matricula matricula) {
 
-    @PatchMapping("/{id}/desativar")
-    public ResponseEntity<Void> desativar(@PathVariable Long id) {
-        try {
-            service.desativar(id);
-            return ResponseEntity.noContent().build();
-        } catch (RuntimeException e) {
-            return ResponseEntity.notFound().build();
-        }
+        return ResponseEntity.ok(
+                service.atualizar(id, matricula)
+        );
     }
 
     @DeleteMapping("/{id}")
-    @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void excluir(@PathVariable Long id) {
+    public ResponseEntity<Void> excluir(
+            @PathVariable Long id) {
+
         service.excluir(id);
+
+        return ResponseEntity.noContent().build();
     }
 }
