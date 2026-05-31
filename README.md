@@ -1,47 +1,59 @@
+# O que est· sendo feito nesta branch (feature/roles-professor-aluno)?
+
+### Objetivo
+Adicionar controle de perfis de usu·rio (roles) para diferenciar permissıes e funcionalidades entre Professores e Alunos no sistema acadÍmico.
+
+---
+
+### Principais mudanÁas
+- Inclus„o de um campo "role" ou "perfil" na entidade Pessoa/Usuario.
+- ImplementaÁ„o de lÛgica para diferenciar operaÁıes permitidas para cada perfil.
+- Endpoints REST que respeitam as permissıes de cada tipo de usu·rio.
+- PossÌvel uso de anotaÁıes como `@PreAuthorize` ou validaÁ„o manual de permissıes.
+
+---
+
+### Diagrama Conceitual (Perfis)
+```mermaid
+erDiagram
+        USUARIO {
+            Long id PK
+            String nome
+            String email
+            String senha
+            String role
+        }
+        PROFESSOR {
+            Long id PK
+            ...
+        }
+        ALUNO {
+            Long id PK
+            ...
+        }
+```
+
+---
+
+### Fluxo de execuÁ„o
+1. O usu·rio faz login e recebe um token ou sess„o com seu perfil (role).
+2. Ao acessar endpoints protegidos, o sistema verifica o perfil do usu·rio.
+3. Apenas usu·rios com o perfil adequado podem acessar determinadas rotas (ex: Professores podem lanÁar notas, Alunos apenas consultar).
+
+---
+
+### Vantagens da abordagem
+- SeguranÁa e controle de acesso centralizados.
+- Permite evoluÁ„o futura para m˙ltiplos perfis e permissıes.
+- Facilita a implementaÁ„o de regras de negÛcio especÌficas para cada tipo de usu·rio.
+
+---
+
+> Para exemplos de uso e endpoints protegidos, consulte os controllers e a configuraÁ„o de seguranÁa do projeto.
 # Backend Spring Boot
 
 CRUD com MongoDB Atlas
 
-
-## Atividade Pr√°tica
-
-Consulte o enunciado e veja o diagrama das entidades abaixo para realizar a atividade proposta:
-
-### Enunciado
-
-Voc√™ est√° desenvolvendo uma aplica√ß√£o de cadastro acad√™mico utilizando Java, Spring Boot e JPA. O objetivo √© praticar a cria√ß√£o de APIs REST completas, com opera√ß√µes b√°sicas de cadastro (CRUD) para diferentes entidades do dom√≠nio escolar.
-
-#### O que voc√™ deve fazer:
-
-1. **Estude o exemplo das entidades `Curso` e `Pessoa` j√° implementadas no projeto.**
-   - Analise como est√£o organizados os arquivos Model, Repository, Service, Controller e DataLoader.
-   - Observe como cada camada se comunica e como as opera√ß√µes b√°sicas (listar, criar, atualizar, excluir) s√£o implementadas.
-
-2. **Crie mais 5 entidades seguindo exatamente o mesmo padr√£o:**
-   - Professor
-   - Disciplina
-   - Turma
-   - Matricula
-   - Avaliacao
-
-   Para cada entidade, implemente:
-   - Model (com atributos e anota√ß√µes JPA)
-   - Repository (interface estendendo JpaRepository)
-   - Service (l√≥gica de neg√≥cio, CRUD)
-   - Controller (endpoints REST)
-   - DataLoader (popular dados fake para testes)
-
-3. **Teste todos os endpoints utilizando o Postman ou outra ferramenta de sua prefer√™ncia.**
-   - Garanta que √© poss√≠vel criar, listar, atualizar e excluir registros de cada entidade.
-
-4. **Documente no final do arquivo quais endpoints voc√™ criou e exemplos de uso.**
-
-#### Dicas:
-- Use nomes e tipos de atributos coerentes com o contexto de cada entidade.
-- Siga o padr√£o de organiza√ß√£o do projeto para facilitar a manuten√ß√£o e entendimento do c√≥digo.
-- N√£o implemente pesquisa e pagina√ß√£o nesta branch (isso ser√° feito em outra etapa).
-
----
 
 
 ### Diagrama das Entidades
