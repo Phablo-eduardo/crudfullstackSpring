@@ -1,3 +1,57 @@
+# O que está sendo feito nesta branch (feature/pessoa-entity-curso-entity)?
+
+### Objetivo
+Implementar as entidades principais do domínio acadêmico: Pessoa e Curso, com suas respectivas camadas (Model, Repository, Service, Controller) e endpoints REST completos, utilizando JPA/Hibernate e banco relacional (H2).
+
+---
+
+### Principais mudanças
+- Criação da entidade Pessoa (id, nome, idade, email, ativo).
+- Criação da entidade Curso (id, nome, cargaHoraria, ativo).
+- Implementação dos repositórios JPA para ambas as entidades.
+- Implementação dos serviços de CRUD para Pessoa e Curso.
+- Implementação dos controllers REST para Pessoa e Curso.
+- Configuração do banco H2 e JPA no application.properties.
+
+---
+
+### Diagrama Conceitual (Entidades)
+```mermaid
+erDiagram
+    PESSOA {
+        Long id PK
+        String nome
+        int idade
+        String email
+        boolean ativo
+    }
+    CURSO {
+        Long id PK
+        String nome
+        int cargaHoraria
+        boolean ativo
+    }
+```
+
+---
+
+### Fluxo de execução
+1. O usuário faz uma requisição HTTP para `/api/pessoas` ou `/api/curso`.
+2. O Controller recebe a requisição e chama o Service correspondente.
+3. O Service utiliza o Repository (JPA) para acessar o banco relacional H2.
+4. O resultado é retornado ao usuário em formato JSON.
+
+---
+
+### Vantagens da abordagem
+- Estrutura inicial sólida para o domínio acadêmico.
+- Facilita a expansão para novas entidades e relacionamentos.
+- Uso de JPA/Hibernate permite fácil migração para outros bancos relacionais.
+- Endpoints REST padronizados e prontos para integração com frontend.
+
+---
+
+> Para exemplos de uso, consulte os endpoints REST de Pessoa e Curso.
 # Backend Spring Boot
 
 CRUD com MongoDB Atlas
