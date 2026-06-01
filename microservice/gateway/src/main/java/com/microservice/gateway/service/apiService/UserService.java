@@ -22,7 +22,7 @@ public class UserService {
 
     public List<UserReference> listAllUsers() {
         UserReference[] users = restClient.get()
-                .uri("/api/users")
+                .uri("/api/user")
                 .retrieve()
                 .body(UserReference[].class);
 
@@ -31,14 +31,14 @@ public class UserService {
 
     public UserReference getUserById(Long id) {
         return restClient.get()
-                .uri("/api/users/{id}", id)
+                .uri("/api/user/{id}", id)
                 .retrieve()
                 .body(UserReference.class);
     }
 
     public UserReference createUser(UserReference user) {
         return restClient.post()
-                .uri("/api/users")
+                .uri("/api/user")
                 .contentType(MediaType.APPLICATION_JSON)
                 .body(user)
                 .retrieve()
@@ -47,7 +47,7 @@ public class UserService {
 
     public UserReference updateUser(Long id, UserReference user) {
         return restClient.put()
-                .uri("/api/users/{id}", id)
+                .uri("/api/user/{id}", id)
                 .contentType(MediaType.APPLICATION_JSON)
                 .body(user)
                 .retrieve()
@@ -56,7 +56,7 @@ public class UserService {
 
     public void deleteUser(Long id) {
         restClient.delete()
-                .uri("/api/users/{id}", id)
+                .uri("/api/user/{id}", id)
                 .retrieve()
                 .toBodilessEntity();
     }
