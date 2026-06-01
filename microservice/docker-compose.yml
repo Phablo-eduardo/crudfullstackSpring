@@ -1,0 +1,72 @@
+services:
+  users:
+    build: ./users
+    container_name: users
+    environment:
+      - SERVER_PORT=8081
+    ports:
+      - "8081:8081"
+
+  course:
+    build: ./course
+    container_name: course
+    environment:
+      - SERVER_PORT=8082
+    ports:
+      - "8082:8082"
+
+  discipline:
+    build: ./discipline
+    container_name: discipline
+    environment:
+      - SERVER_PORT=8083
+    ports:
+      - "8083:8083"
+    depends_on:
+      - course
+
+  examination:
+    build: ./examination
+    container_name: examination
+    environment:
+      - SERVER_PORT=8084
+    ports:
+      - "8084:8084"
+
+  grade:
+    build: ./grade
+    container_name: grade
+    environment:
+      - SERVER_PORT=8085
+    ports:
+      - "8085:8085"
+
+  register:
+    build: ./register
+    container_name: register
+    environment:
+      - SERVER_PORT=8086
+    ports:
+      - "8086:8086"
+
+  gateway:
+    build: ./gateway
+    container_name: gateway
+    environment:
+      - SERVER_PORT=8080
+      - SERVICES_USERS_BASE_URL=http://users:8081
+      - SERVICES_COURSE_BASE_URL=http://course:8082
+      - SERVICES_DISCIPLINE_BASE_URL=http://discipline:8083
+      - SERVICES_EXAMINATION_BASE_URL=http://examination:8084
+      - SERVICES_GRADE_BASE_URL=http://grade:8085
+      - SERVICES_REGISTER_BASE_URL=http://register:8086
+      - JWT_SECRET=${JWT_SECRET:-change-me-to-a-strong-32-char-secret}
+    ports:
+      - "8080:8080"
+    depends_on:
+      - users
+      - course
+      - discipline
+      - examination
+      - grade
+      - register
