@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestBody;
 
 @RestController
-@RequestMapping(value = { "/api/users", "/api/user" })
+@RequestMapping("/api/user")
 public class UserController {
     private final UserService service;
 

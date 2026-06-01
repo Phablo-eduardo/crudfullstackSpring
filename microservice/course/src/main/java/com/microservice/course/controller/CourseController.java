@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestBody;
 
 @RestController
-@RequestMapping(value = { "/api/courses", "/api/course" })
+@RequestMapping("/api/course")
 public class CourseController {
     private final CourseService service;
 

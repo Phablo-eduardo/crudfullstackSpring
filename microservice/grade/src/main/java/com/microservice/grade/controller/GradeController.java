@@ -13,7 +13,7 @@ import com.microservice.grade.model.Grade;
 import java.util.List;
 
 @RestController
-@RequestMapping(value = { "/api/grades", "/api/grade" })
+@RequestMapping("/api/grade")
 public class GradeController {
     private final GradeService service;
 

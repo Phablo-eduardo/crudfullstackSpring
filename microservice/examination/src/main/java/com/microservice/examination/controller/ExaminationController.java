@@ -13,7 +13,7 @@ import com.microservice.examination.model.Examination;
 import java.util.List;
 
 @RestController
-@RequestMapping(value = { "/api/examinations", "/api/examination" })
+@RequestMapping("/api/examination")
 public class ExaminationController {
     private final ExaminationService service;
 

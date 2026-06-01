@@ -14,7 +14,7 @@ import java.util.List;
 import jakarta.validation.Valid;
 
 @RestController
-@RequestMapping(value = { "/api/disciplines", "/api/discipline" })
+@RequestMapping("/api/discipline")
 public class DisciplineController {
     private final DisciplineService service;
 
