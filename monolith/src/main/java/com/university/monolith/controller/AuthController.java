@@ -1,7 +1,6 @@
 package com.university.monolith.controller;
 
 import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -41,31 +40,10 @@ public class AuthController {
         return ResponseEntity.ok(new AuthResponse(token, "Bearer"));
     }
 
-    @GetMapping("/login/example")
-    public AuthRequest exampleLogin() {
-        AuthRequest loginExample = new AuthRequest();
-        loginExample.setUsername("student1");
-        loginExample.setPassword("password123");
-        return loginExample;
-    }
-
     @PostMapping("/register")
     public ResponseEntity<Users> register(@RequestBody Users user) {
         Users saved = userService.saveUser(user);
         return ResponseEntity.ok(saved);
-    }
-
-    @GetMapping("/register/example")
-    public Users exampleRegister() {
-        Users registerExample = new Users();
-        registerExample.setUsername("newstudent");
-        registerExample.setEmail("newstudent@example.com");
-        registerExample.setPassword("password123");
-        registerExample.setName("New Student");
-        registerExample.setAge(19);
-        registerExample.setRole("STUDENT");
-        registerExample.setActive(true);
-        return registerExample;
     }
 
     public static class AuthRequest {

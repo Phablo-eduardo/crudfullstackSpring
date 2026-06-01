@@ -27,19 +27,6 @@ public class UserController {
         return service.findAllUsers();
     }
 
-    @GetMapping("/example")
-    public Users example() {
-        Users sample = new Users();
-        sample.setUsername("student1");
-        sample.setEmail("student1@example.com");
-        sample.setPassword("password123");
-        sample.setName("Student One");
-        sample.setAge(20);
-        sample.setRole("STUDENT");
-        sample.setActive(true);
-        return sample;
-    }
-
     @PostMapping
     public Users save(@RequestBody Users user) {
         return service.saveUser(user);

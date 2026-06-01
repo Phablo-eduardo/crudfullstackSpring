@@ -63,4 +63,17 @@ public class UserService implements UserDetailsService {
                 .roles(usuario.getRole())
                 .build();
     }
+
+    // MY AUTHENTICATION METHODS
+    public boolean checkCredentials(String username, String password) {
+        return repository.findByUsername(username)
+                .map(user -> passwordEncoder.matches(password, user.getPassword()))
+                .orElse(false);
+    }
+
+    public String getUserRole(String username) {
+        return repository.findByUsername(username)
+                .map(Users::getRole)
+                .orElse(null);
+    }
 }
