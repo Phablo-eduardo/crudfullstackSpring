@@ -6,6 +6,10 @@ services:
       - SERVER_PORT=8081
     ports:
       - "8081:8081"
+    deploy:
+      resources:
+        limits:
+          memory: 512M
 
   course:
     build: ./course
@@ -14,16 +18,26 @@ services:
       - SERVER_PORT=8082
     ports:
       - "8082:8082"
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+
 
   discipline:
     build: ./discipline
     container_name: discipline
     environment:
       - SERVER_PORT=8083
+      - SERVICES_COURSE_BASE_URL=http://course:8082/api/course
     ports:
       - "8083:8083"
     depends_on:
       - course
+    deploy:
+      resources:
+        limits:
+          memory: 512M
 
   examination:
     build: ./examination
@@ -32,6 +46,10 @@ services:
       - SERVER_PORT=8084
     ports:
       - "8084:8084"
+    deploy:
+      resources:
+        limits:
+          memory: 512M
 
   grade:
     build: ./grade
@@ -40,6 +58,10 @@ services:
       - SERVER_PORT=8085
     ports:
       - "8085:8085"
+    deploy:
+      resources:
+        limits:
+          memory: 512M
 
   register:
     build: ./register
@@ -48,6 +70,10 @@ services:
       - SERVER_PORT=8086
     ports:
       - "8086:8086"
+    deploy:
+      resources:
+        limits:
+          memory: 512M
 
   gateway:
     build: ./gateway
