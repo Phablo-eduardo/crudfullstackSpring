@@ -9,21 +9,24 @@ import jakarta.persistence.Table;
 @Entity
 @Table(name = "professor")
 public class Professor {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
     private String nome;
-    private int idade;
+    private String especialidade;
     private String email;
-    private String area;
     private boolean ativo;
 
-    public Professor() {}
+    public Professor() {
+    }
 
-    public Professor(Long id, String nome, String area, boolean ativo) {
+    public Professor(Long id, String nome, String especialidade, String email, boolean ativo) {
         this.id = id;
         this.nome = nome;
-        this.area = area;
+        this.especialidade = especialidade;
+        this.email = email;
         this.ativo = ativo;
     }
 
@@ -43,12 +46,12 @@ public class Professor {
         this.nome = nome;
     }
 
-    public int getIdade() {
-        return idade;
+    public String getEspecialidade() {
+        return especialidade;
     }
 
-    public void setIdade(int idade) {
-        this.idade = idade;
+    public void setEspecialidade(String especialidade) {
+        this.especialidade = especialidade;
     }
 
     public String getEmail() {
@@ -58,9 +61,6 @@ public class Professor {
     public void setEmail(String email) {
         this.email = email;
     }
-
-    public String getArea() { return area; }
-    public void setArea(String area) { this.area = area; }
 
     public boolean isAtivo() {
         return ativo;

@@ -98,3 +98,216 @@ Você está desenvolvendo uma aplicação de cadastro acadêmico utilizando Java
             String area
             boolean ativo
         }
+
+        ---
+
+# Entidades Implementadas
+
+Além das entidades já existentes (`Pessoa` e `Curso`), foram implementadas as seguintes entidades:
+
+* Professor
+* Disciplina
+* Turma
+* Matricula
+* Avaliacao
+
+Cada entidade possui:
+
+* Model
+* Repository
+* Service
+* Controller
+* DataLoader
+
+seguindo o mesmo padrão arquitetural utilizado no projeto.
+
+---
+
+# Endpoints Disponíveis
+
+## Pessoa
+
+### Listar pessoas
+
+GET /api/pessoas
+
+### Criar pessoa
+
+POST /api/pessoas
+
+Exemplo:
+
+```json
+{
+  "nome": "João Silva",
+  "idade": 25,
+  "email": "joao@email.com",
+  "ativo": true
+}
+```
+
+### Atualizar pessoa
+
+PUT /api/pessoas/{id}
+
+### Excluir pessoa
+
+DELETE /api/pessoas/{id}
+
+---
+
+## Curso
+
+### Listar cursos
+
+GET /api/cursos
+
+### Criar curso
+
+POST /api/cursos
+
+Exemplo:
+
+```json
+{
+  "nome": "Análise e Desenvolvimento de Sistemas",
+  "cargaHoraria": 2400,
+  "ativo": true
+}
+```
+
+### Atualizar curso
+
+PUT /api/cursos/{id}
+
+### Excluir curso
+
+DELETE /api/cursos/{id}
+
+---
+
+## Professor
+
+GET /professores
+
+POST /professores
+
+PUT /professores/{id}
+
+DELETE /professores/{id}
+
+Exemplo:
+
+```json
+{
+  "nome": "Carlos Souza",
+  "idade": 45,
+  "email": "carlos@email.com",
+  "area": "Banco de Dados",
+  "ativo": true
+}
+```
+
+---
+
+## Disciplina
+
+GET /disciplinas
+
+POST /disciplinas
+
+PUT /disciplinas/{id}
+
+DELETE /disciplinas/{id}
+
+Exemplo:
+
+```json
+{
+  "nome": "Programação Java",
+  "cargaHoraria": 80,
+  "ativo": true
+}
+```
+
+---
+
+## Turma
+
+GET /turmas
+
+POST /turmas
+
+PUT /turmas/{id}
+
+DELETE /turmas/{id}
+
+Exemplo:
+
+```json
+{
+  "nome": "ADS 2026",
+  "ano": 2026,
+  "ativo": true
+}
+```
+
+---
+
+## Matricula
+
+GET /matriculas
+
+POST /matriculas
+
+PUT /matriculas/{id}
+
+DELETE /matriculas/{id}
+
+Exemplo:
+
+```json
+{
+  "pessoaId": 1,
+  "cursoId": 1,
+  "dataMatricula": "2026-05-31",
+  "ativo": true
+}
+```
+
+---
+
+## Avaliacao
+
+GET /avaliacoes
+
+POST /avaliacoes
+
+PUT /avaliacoes/{id}
+
+DELETE /avaliacoes/{id}
+
+Exemplo:
+
+```json
+{
+  "pessoaId": 1,
+  "disciplinaId": 1,
+  "nota": 8.5,
+  "data": "2026-05-31",
+  "ativo": true
+}
+```
+
+---
+
+# Testes Realizados
+
+Os endpoints foram testados utilizando Postman, validando as operações:
+
+* Criar (POST)
+* Listar (GET)
+* Atualizar (PUT)
+* Excluir (DELETE)
+
+para todas as entidades implementadas.

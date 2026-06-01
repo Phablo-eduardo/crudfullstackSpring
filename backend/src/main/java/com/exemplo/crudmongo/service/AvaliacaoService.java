@@ -1,19 +1,48 @@
 package com.exemplo.crudmongo.service;
 
+import java.util.List;
+
+import org.springframework.stereotype.Service;
+
 import com.exemplo.crudmongo.Model.Avaliacao;
 import com.exemplo.crudmongo.repository.AvaliacaoRepository;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
-import java.util.List;
-import java.util.Optional;
 
 @Service
 public class AvaliacaoService {
-    @Autowired
-    private AvaliacaoRepository repository;
 
-    public List<Avaliacao> findAll() { return repository.findAll(); }
-    public Optional<Avaliacao> findById(Long id) { return repository.findById(id); }
-    public Avaliacao save(Avaliacao avaliacao) { return repository.save(avaliacao); }
-    public void deleteById(Long id) { repository.deleteById(id); }
+    private final AvaliacaoRepository repository;
+
+    public AvaliacaoService(AvaliacaoRepository repository) {
+        this.repository = repository;
+    }
+
+    public List<Avaliacao> listarTodas() {
+        return repository.findAll();
+    }
+
+    public Avaliacao salvar(Avaliacao avaliacao) {
+        return repository.save(avaliacao);
+    }
+
+    public Avaliacao atualizar(Long id, Avaliacao novaAvaliacao) {
+
+        return repository.findById(id)
+                .map(avaliacao -> {
+
+                    avaliacao.setPessoaId(novaAvaliacao.getPessoaId());
+                    avaliacao.setDisciplinaId(novaAvaliacao.getDisciplinaId());
+                    avaliacao.setNota(novaAvaliacao.getNota());
+                    avaliacao.setData(novaAvaliacao.getData());
+                    avaliacao.setAtivo(novaAvaliacao.isAtivo());
+
+                    return repository.save(avaliacao);
+
+                })
+                .orElseThrow(() ->
+                        new RuntimeException("Avaliação não encontrada"));
+    }
+
+    public void excluir(Long id) {
+        repository.deleteById(id);
+    }
 }

@@ -8,11 +8,19 @@ import org.springframework.context.annotation.Configuration;
 
 @Configuration
 public class DisciplinaDataLoader {
+
     @Bean
     CommandLineRunner initDisciplina(DisciplinaRepository repository) {
         return args -> {
-            repository.save(new Disciplina(null, "Matemática", true));
-            repository.save(new Disciplina(null, "História", true));
+
+            repository.save(
+                new Disciplina(null, "Matemática", 80, true)
+            );
+
+            repository.save(
+                new Disciplina(null, "História", 60, true)
+            );
+
         };
     }
 }
