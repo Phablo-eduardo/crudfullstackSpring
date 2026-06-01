@@ -40,10 +40,8 @@ public class AuthController {
         String token = jwtUtil.generateToken(verification.username(), verification.role());
 
         return ResponseEntity.ok(Map.of(
-                "token", "Bearer " + token,
-                "tokenType", "Bearer",
-                "username", verification.username(),
-                "role", verification.role()
+                "token", token,
+                "tokenType", "Bearer"
         ));
     }
 
