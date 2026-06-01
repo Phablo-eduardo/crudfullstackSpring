@@ -16,7 +16,7 @@ public class UserService {
     private final RestClient restClient;
 
     public UserService(RestClient.Builder builder,
-                       @Value("${services.users.base-url:http://localhost:8081}") String usersBaseUrl) {
+                       @Value("${services.users.base-url:http://users:8081}") String usersBaseUrl) {
         this.restClient = builder.baseUrl(usersBaseUrl).build();
     }
 

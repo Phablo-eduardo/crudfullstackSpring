@@ -16,7 +16,7 @@ public class DisciplineService {
     private final RestClient restClient;
 
     public DisciplineService(RestClient.Builder builder,
-                             @Value("${services.discipline.base-url:http://localhost:8083}") String baseUrl) {
+                             @Value("${services.discipline.base-url:http://discipline:8083}") String baseUrl) {
         this.restClient = builder.baseUrl(baseUrl).build();
     }
 

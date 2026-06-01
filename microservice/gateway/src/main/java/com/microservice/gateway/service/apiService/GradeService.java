@@ -16,7 +16,7 @@ public class GradeService {
     private final RestClient restClient;
 
     public GradeService(RestClient.Builder builder,
-                        @Value("${services.grade.base-url:http://localhost:8085}") String baseUrl) {
+                        @Value("${services.grade.base-url:http://grade:8085}") String baseUrl) {
         this.restClient = builder.baseUrl(baseUrl).build();
     }
 

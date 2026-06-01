@@ -16,7 +16,7 @@ public class ExaminationService {
     private final RestClient restClient;
 
     public ExaminationService(RestClient.Builder builder,
-                              @Value("${services.examination.base-url:http://localhost:8084}") String baseUrl) {
+                              @Value("${services.examination.base-url:http://examination:8084}") String baseUrl) {
         this.restClient = builder.baseUrl(baseUrl).build();
     }
 

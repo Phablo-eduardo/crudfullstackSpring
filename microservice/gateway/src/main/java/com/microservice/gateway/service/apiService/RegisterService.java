@@ -16,7 +16,7 @@ public class RegisterService {
     private final RestClient restClient;
 
     public RegisterService(RestClient.Builder builder,
-                           @Value("${services.register.base-url:http://localhost:8086}") String baseUrl) {
+                           @Value("${services.register.base-url:http://register:8086}") String baseUrl) {
         this.restClient = builder.baseUrl(baseUrl).build();
     }
 

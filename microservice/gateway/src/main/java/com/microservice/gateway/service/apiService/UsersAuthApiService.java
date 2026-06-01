@@ -11,7 +11,7 @@ public class UsersAuthApiService {
     private final WebClient webClient;
 
     public UsersAuthApiService(WebClient.Builder webClientBuilder,
-                               @Value("${services.users.base-url:http://localhost:8081}") String usersBaseUrl) {
+                               @Value("${services.users.base-url:http://users:8081}") String usersBaseUrl) {
         this.webClient = webClientBuilder.baseUrl(usersBaseUrl).build();
     }
 
