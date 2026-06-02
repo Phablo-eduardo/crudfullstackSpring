@@ -96,3 +96,7 @@ services:
       - examination
       - grade
       - register
+    deploy:
+      resources:
+        limits:
+          memory: 512M
