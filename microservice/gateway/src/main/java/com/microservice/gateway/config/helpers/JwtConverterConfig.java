@@ -19,11 +19,8 @@ import java.util.Collections;
 @Configuration
 public class JwtConverterConfig {
 
-    @Value("${jwt.secret}")
-    private String jwtSecret;
-
     @Bean
-    public JwtDecoder jwtDecoder() {
+    public JwtDecoder jwtDecoder(@Value("${jwt.secret}") String jwtSecret) {
         SecretKey key = new SecretKeySpec(
                 jwtSecret.getBytes(StandardCharsets.UTF_8),
                 "HmacSHA512");
