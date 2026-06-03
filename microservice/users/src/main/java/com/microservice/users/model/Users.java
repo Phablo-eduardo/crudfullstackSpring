@@ -26,7 +26,7 @@ public class Users {
     private String name;
     private Integer age;
     private String role;
-    private boolean active = true;
+    private Boolean active = true;
     private LocalDateTime createdAt = LocalDateTime.now();
 
     public Users() {}
@@ -46,8 +46,8 @@ public class Users {
     public void setAge(Integer age) { this.age = age; }
     public String getRole() { return role; }
     public void setRole(String role) { this.role = role; }
-    public boolean isActive() { return active; }
-    public void setActive(boolean active) { this.active = active; }
+    public Boolean isActive() { return active; }
+    public void setActive(Boolean active) { this.active = active; }
     public LocalDateTime getCreatedAt() { return createdAt; }
     public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
 }

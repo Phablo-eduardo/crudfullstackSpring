@@ -16,7 +16,7 @@ public class Register {
     private Long courseId;
     private LocalDateTime initDate;
     private LocalDateTime endDate;
-    private boolean active = true;
+    private Boolean active = true;
     private LocalDateTime createdAt = LocalDateTime.now();
 
     public Register() {}
@@ -32,8 +32,8 @@ public class Register {
     public void setInitDate(LocalDateTime initDate) { this.initDate = initDate; }
     public LocalDateTime getEndDate() { return endDate; }
     public void setEndDate(LocalDateTime endDate) { this.endDate = endDate; }
-    public boolean isActive() { return active; }
-    public void setActive(boolean active) { this.active = active; }
+    public Boolean isActive() { return active; }
+    public void setActive(Boolean active) { this.active = active; }
     public LocalDateTime getCreatedAt() { return createdAt; }
     public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
 }

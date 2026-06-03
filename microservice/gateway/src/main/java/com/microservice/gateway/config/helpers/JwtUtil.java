@@ -22,7 +22,7 @@ public class JwtUtil {
     ) {
         this.key = Keys.hmacShaKeyFor(jwtSecret.getBytes(StandardCharsets.UTF_8));
         this.expiration = expiration;
-    }
+    } 
 
     public String generateToken(String username, String role) {
         return Jwts.builder()
@@ -51,12 +51,12 @@ public class JwtUtil {
         return claimsResolver.apply(claims);
     }
 
-    public boolean isTokenValid(String token, String username) {
+    public Boolean isTokenValid(String token, String username) {
         final String user = extractUsername(token);
         return (user.equals(username) && !isTokenExpired(token));
     }
 
-    private boolean isTokenExpired(String token) {
+    private Boolean isTokenExpired(String token) {
         return extractExpiration(token).before(new Date());
     }
 }

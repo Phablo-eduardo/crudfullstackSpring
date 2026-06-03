@@ -6,6 +6,6 @@ public record CourseReference(
         Long id,
         String name,
         Integer academicHours,
-        boolean active,
+        Boolean active,
         LocalDateTime createdAt) {
 }

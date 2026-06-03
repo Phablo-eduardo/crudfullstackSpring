@@ -65,7 +65,7 @@ public class UserService implements UserDetailsService {
     }
 
     // MY AUTHENTICATION METHODS
-    public boolean checkCredentials(String username, String password) {
+    public Boolean checkCredentials(String username, String password) {
         return repository.findByUsername(username)
                 .map(user -> passwordEncoder.matches(password, user.getPassword()))
                 .orElse(false);

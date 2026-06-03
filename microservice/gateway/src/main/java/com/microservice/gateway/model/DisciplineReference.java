@@ -7,6 +7,6 @@ public record DisciplineReference(
         String name,
         Long courseId,
         Integer academicHours,
-        boolean active,
+        Boolean active,
         LocalDateTime createdAt) {
 }

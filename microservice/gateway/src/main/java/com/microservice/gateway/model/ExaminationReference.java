@@ -8,6 +8,6 @@ public record ExaminationReference(
         String name,
         String type,
         LocalDateTime examDate,
-        boolean active,
+        Boolean active,
         LocalDateTime createdAt) {
 }

@@ -10,6 +10,6 @@ public record UserReference(
         String name,
         Integer age,
         String role,
-        boolean active,
+        Boolean active,
         LocalDateTime createdAt) {
 }

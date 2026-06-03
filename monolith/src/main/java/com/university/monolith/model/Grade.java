@@ -18,7 +18,7 @@ public class Grade {
     private Long registerId;
     private Double score;
     private String letter;
-    private boolean passed;
+    private Boolean passed;
     private LocalDateTime createdAt = LocalDateTime.now();
 
     public Grade() {}
@@ -33,8 +33,8 @@ public class Grade {
     public void setScore(Double score) { this.score = score; }
     public String getLetter() { return letter; }
     public void setLetter(String letter) { this.letter = letter; }
-    public boolean isPassed() { return passed; }
-    public void setPassed(boolean passed) { this.passed = passed; }
+    public Boolean isPassed() { return passed; }
+    public void setPassed(Boolean passed) { this.passed = passed; }
     public LocalDateTime getCreatedAt() { return createdAt; }
     public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
 }

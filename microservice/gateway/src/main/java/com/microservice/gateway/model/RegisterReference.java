@@ -8,6 +8,6 @@ public record RegisterReference(
         Long courseId,
         LocalDateTime initDate,
         LocalDateTime endDate,
-        boolean active,
+        Boolean active,
         LocalDateTime createdAt) {
 }

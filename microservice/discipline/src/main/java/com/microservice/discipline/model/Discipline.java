@@ -25,7 +25,7 @@ public class Discipline {
 
     @Min(value = 1, message = "academicHours must be greater than 0")
     private int academicHours;
-    private boolean active = true;
+    private Boolean active = true;
     private LocalDateTime createdAt = LocalDateTime.now();
 
     public Discipline() {}
@@ -38,8 +38,8 @@ public class Discipline {
     public void setCourseId(Long courseId) { this.courseId = courseId; }
     public int getAcademicHours() { return academicHours; }
     public void setAcademicHours(int academicHours) { this.academicHours = academicHours; }
-    public boolean isActive() { return active; }
-    public void setActive(boolean active) { this.active = active; }
+    public Boolean isActive() { return active; }
+    public void setActive(Boolean active) { this.active = active; }
     public LocalDateTime getCreatedAt() { return createdAt; }
     public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
 }

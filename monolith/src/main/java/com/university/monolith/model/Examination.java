@@ -18,7 +18,7 @@ public class Examination {
     private String name;
     private String type;
     private LocalDateTime examDate;
-    private boolean active = true;
+    private Boolean active = true;
     private LocalDateTime createdAt = LocalDateTime.now();
 
     public Examination() {}
@@ -33,8 +33,8 @@ public class Examination {
     public void setType(String type) { this.type = type; }
     public LocalDateTime getExamDate() { return examDate; }
     public void setExamDate(LocalDateTime examDate) { this.examDate = examDate; }
-    public boolean isActive() { return active; }
-    public void setActive(boolean active) { this.active = active; }
+    public Boolean isActive() { return active; }
+    public void setActive(Boolean active) { this.active = active; }
     public LocalDateTime getCreatedAt() { return createdAt; }
     public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
 }

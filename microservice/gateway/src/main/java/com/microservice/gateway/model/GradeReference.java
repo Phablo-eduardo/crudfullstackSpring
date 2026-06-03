@@ -8,6 +8,6 @@ public record GradeReference(
         Long registerId,
         Double score,
         String letter,
-        boolean passed,
+        Boolean passed,
         LocalDateTime createdAt) {
 }

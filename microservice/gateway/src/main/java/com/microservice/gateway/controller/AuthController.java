@@ -45,12 +45,10 @@ public class AuthController {
         ));
     }
 
-    private boolean isBlank(String value) {
+    private Boolean isBlank(String value) {
         return value == null || value.trim().isEmpty();
     }
 
     public record LoginRequest(String username, String password) {
-    }
-
-    
+    }    
 }
