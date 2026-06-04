@@ -20,7 +20,7 @@ services:
     ports:
       - "4200:80"
     depends_on:
-      - app
+      - gateway-service
     networks:
       - app-network
 
@@ -29,8 +29,8 @@ services:
     build:
       context: ./microservicos/matricula-service
     container_name: matricula-service
-    ports:
-      - "8081:8081"
+    expose:
+      - "8081"
     depends_on:
       - app
     networks:
@@ -41,8 +41,8 @@ services:
     build:
       context: ./microservicos/pessoa-service
     container_name: pessoa-service
-    ports:
-      - "8082:8082"
+    expose:
+      - "8082"
     networks:
       - app-network
 
@@ -51,8 +51,8 @@ services:
     build:
       context: ./microservicos/curso-service
     container_name: curso-service
-    ports:
-      - "8083:8083"
+    expose:
+      - "8083"
     networks:
       - app-network
 
@@ -61,8 +61,8 @@ services:
     build:
       context: ./microservicos/disciplina-service
     container_name: disciplina-service
-    ports:
-      - "8084:8084"
+    expose:
+      - "8084"
     networks:
       - app-network
 
@@ -71,8 +71,8 @@ services:
     build:
       context: ./microservicos/professor-service
     container_name: professor-service
-    ports:
-      - "8085:8085"
+    expose:
+      - "8085"
     networks:
       - app-network
 
@@ -81,8 +81,8 @@ services:
     build:
       context: ./microservicos/turma-service
     container_name: turma-service
-    ports:
-      - "8086:8086"
+    expose:
+      - "8086"
     networks:
       - app-network
 
@@ -94,6 +94,7 @@ services:
     ports:
       - "8080:8080"
     depends_on:
+      - app
       - matricula-service
       - pessoa-service
       - curso-service
