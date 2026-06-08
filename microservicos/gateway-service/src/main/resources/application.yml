@@ -1,0 +1,70 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: gateway-service
+
+  cloud:
+    gateway:
+      routes:
+
+        - id: matricula-service
+          uri: http://localhost:8081
+          predicates:
+            - Path=/api/matriculas/**
+          filters:
+            - name: CircuitBreaker
+              args:
+                name: matriculaCircuit
+                fallbackUri: forward:/fallback/matriculas
+
+        - id: pessoa-service
+          uri: http://localhost:8082
+          predicates:
+            - Path=/api/pessoas/**
+          filters:
+            - name: CircuitBreaker
+              args:
+                name: pessoaCircuit
+                fallbackUri: forward:/fallback/pessoas
+
+        - id: curso-service
+          uri: http://localhost:8083
+          predicates:
+            - Path=/api/cursos/**
+          filters:
+            - name: CircuitBreaker
+              args:
+                name: cursoCircuit
+                fallbackUri: forward:/fallback/cursos
+
+        - id: disciplina-service
+          uri: http://localhost:8084
+          predicates:
+            - Path=/api/disciplinas/**
+          filters:
+            - name: CircuitBreaker
+              args:
+                name: disciplinaCircuit
+                fallbackUri: forward:/fallback/disciplinas
+
+        - id: professor-service
+          uri: http://localhost:8085
+          predicates:
+            - Path=/api/professores/**
+          filters:
+            - name: CircuitBreaker
+              args:
+                name: professorCircuit
+                fallbackUri: forward:/fallback/professores
+
+        - id: turma-service
+          uri: http://localhost:8086
+          predicates:
+            - Path=/api/turmas/**
+          filters:
+            - name: CircuitBreaker
+              args:
+                name: turmaCircuit
+                fallbackUri: forward:/fallback/turmas
