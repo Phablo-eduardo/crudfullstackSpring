@@ -16,7 +16,8 @@ public class PessoaDataLoader {
     CommandLineRunner loadPessoaDatabase(PessoaRepository repository) {
         return args -> {
             if (repository.count() == 0) {
-                Faker faker = new Faker(new Locale("pt-BR"));
+
+                Faker faker = new Faker(Locale.forLanguageTag("pt-BR"));
 
                 for (int i = 0; i < 500000; i++) {
                     Pessoa pessoa = new Pessoa();
@@ -27,7 +28,7 @@ public class PessoaDataLoader {
                     repository.save(pessoa);
                 }
 
-                System.out.println("✅ Banco de pessoas populado com 200 registros!");
+                System.out.println("✅ Banco de pessoas populado com 500000 registros!");
             } else {
                 System.out.println("ℹ️ Banco de pessoas já contém dados, não foi necessário repopular.");
             }

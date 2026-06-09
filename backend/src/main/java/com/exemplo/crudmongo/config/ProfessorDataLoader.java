@@ -8,11 +8,31 @@ import org.springframework.context.annotation.Configuration;
 
 @Configuration
 public class ProfessorDataLoader {
+
     @Bean
     CommandLineRunner initProfessor(ProfessorRepository repository) {
         return args -> {
-            repository.save(new Professor(null, "João Silva", "Matemática", true));
-            repository.save(new Professor(null, "Maria Souza", "História", true));
+
+            repository.save(
+                new Professor(
+                    null,
+                    "João Silva",
+                    "Matemática",
+                    "joao.silva@escola.com",
+                    true
+                )
+            );
+
+            repository.save(
+                new Professor(
+                    null,
+                    "Maria Souza",
+                    "História",
+                    "maria.souza@escola.com",
+                    true
+                )
+            );
+
         };
     }
 }
