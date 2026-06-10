@@ -6,7 +6,8 @@ import jakarta.persistence.*;
  * Entidade Matricula ? pertence exclusivamente a este microservi�o.
  *
  * IMPORTANTE: em microservi�os, N�O usamos @ManyToOne com outras entidades
- * de outros servi�os. Em vez disso, guardamos apenas os IDs (pessoaId, cursoId).
+ * de outros servi�os. Em vez disso, guardamos apenas os IDs (pessoaId,
+ * cursoId).
  * A consulta ao nome da pessoa ou curso � feita via chamada REST ao
  * respectivo servi�o, se necess�rio.
  */
@@ -28,14 +29,8 @@ public class Matricula {
 
     private boolean ativo;
 
-     // ← campos novos: não salvam no banco, só existem no JSON de resposta
-    @Transient
-    private String nomePessoa;
-
-    @Transient
-    private String nomeCurso;
-
-    public Matricula() {}
+    public Matricula() {
+    }
 
     public Matricula(Long pessoaId, Long cursoId, String dataMatricula, boolean ativo) {
         this.pessoaId = pessoaId;
@@ -44,21 +39,43 @@ public class Matricula {
         this.ativo = ativo;
     }
 
-    public Long getId() { return id; }
-    public void setId(Long id) { this.id = id; }
-    public Long getPessoaId() { return pessoaId; }
-    public void setPessoaId(Long pessoaId) { this.pessoaId = pessoaId; }
-    public Long getCursoId() { return cursoId; }
-    public void setCursoId(Long cursoId) { this.cursoId = cursoId; }
-    public String getDataMatricula() { return dataMatricula; }
-    public void setDataMatricula(String dataMatricula) { this.dataMatricula = dataMatricula; }
-    public boolean isAtivo() { return ativo; }
-    public void setAtivo(boolean ativo) { this.ativo = ativo; }
+    public Long getId() {
+        return id;
+    }
 
-   // COLOQUE isso:
-public String getNomePessoa() { return nomePessoa; }
-public void setNomePessoa(String nomePessoa) { this.nomePessoa = nomePessoa; }
+    public void setId(Long id) {
+        this.id = id;
+    }
 
-public String getNomeCurso() { return nomeCurso; }
-public void setNomeCurso(String nomeCurso) { this.nomeCurso = nomeCurso; }
+    public Long getPessoaId() {
+        return pessoaId;
+    }
+
+    public void setPessoaId(Long pessoaId) {
+        this.pessoaId = pessoaId;
+    }
+
+    public Long getCursoId() {
+        return cursoId;
+    }
+
+    public void setCursoId(Long cursoId) {
+        this.cursoId = cursoId;
+    }
+
+    public String getDataMatricula() {
+        return dataMatricula;
+    }
+
+    public void setDataMatricula(String dataMatricula) {
+        this.dataMatricula = dataMatricula;
+    }
+
+    public boolean isAtivo() {
+        return ativo;
+    }
+
+    public void setAtivo(boolean ativo) {
+        this.ativo = ativo;
+    }
 }

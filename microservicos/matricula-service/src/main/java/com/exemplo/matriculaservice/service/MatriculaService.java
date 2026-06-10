@@ -1,5 +1,6 @@
 package com.exemplo.matriculaservice.service;
 
+import com.exemplo.matriculaservice.dto.MatriculaDetalhadaDTO;
 import com.exemplo.matriculaservice.model.Matricula;
 import com.exemplo.matriculaservice.repository.MatriculaRepository;
 import org.springframework.beans.factory.annotation.Value;
@@ -68,36 +69,47 @@ public class MatriculaService {
         repository.deleteById(id);
     }
 
-    public Optional<Matricula> buscarPorIdEnriquecido(Long id) {
+    public Optional<MatriculaDetalhadaDTO> buscarPorIdEnriquecido(Long id) {
         Optional<Matricula> optional = repository.findById(id);
 
-        optional.ifPresent(matricula -> {
+        if (optional.isEmpty()) {
+            return Optional.empty();
+        }
 
-            try {
-                Map<String, Object> pessoa = restTemplate.getForObject(
+        Matricula matricula = optional.get();
+
+        // Busca nome da pessoa
+        String nomePessoa;
+        try {
+            Map<String, Object> pessoa = restTemplate.getForObject(
                     pessoaServiceUrl + "/api/pessoas/" + matricula.getPessoaId(),
-                    Map.class
-                );
-                matricula.setNomePessoa(
-                    pessoa != null ? (String) pessoa.get("nome") : "indisponível"
-                );
-            } catch (Exception e) {
-                matricula.setNomePessoa("indisponível");
-            }
+                    Map.class);
+            nomePessoa = (pessoa != null) ? (String) pessoa.get("nome") : "indisponível";
+        } catch (Exception e) {
+            nomePessoa = "indisponível";
+        }
 
-            try {
-                Map<String, Object> curso = restTemplate.getForObject(
+        // Busca nome do curso
+        String nomeCurso;
+        try {
+            Map<String, Object> curso = restTemplate.getForObject(
                     cursoServiceUrl + "/api/cursos/" + matricula.getCursoId(),
-                    Map.class
-                );
-                matricula.setNomeCurso(
-                    curso != null ? (String) curso.get("nome") : "indisponível"
-                );
-            } catch (Exception e) {
-                matricula.setNomeCurso("indisponível");
-            }
-        });
+                    Map.class);
+            nomeCurso = (curso != null) ? (String) curso.get("nome") : "indisponível";
+        } catch (Exception e) {
+            nomeCurso = "indisponível";
+        }
 
-        return optional;
+        // Monta e retorna o DTO — a entidade não é modificada
+        MatriculaDetalhadaDTO dto = new MatriculaDetalhadaDTO(
+                matricula.getId(),
+                matricula.getPessoaId(),
+                matricula.getCursoId(),
+                matricula.getDataMatricula(),
+                matricula.isAtivo(),
+                nomePessoa,
+                nomeCurso);
+
+        return Optional.of(dto);
     }
 }

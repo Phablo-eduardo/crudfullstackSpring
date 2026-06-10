@@ -12,13 +12,13 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 public class TurmaDataLoader {
 
-   @Bean
-CommandLineRunner carregarDados(TurmaRepository repository) {
-    return args -> {
-        repository.save(new Turma("TADS",         2024, 1L, 1L, 1L, true));   // curso: Sistemas, professor: Milton Jr
-        repository.save(new Turma("S.O",           2025, 3L, 2L, 2L, true));   // curso: Redes, professor: Rocha Lima
-        repository.save(new Turma("Banco de Dados", 2026, 2L, 3L, 3L, false)); // curso: ADS, professor: Wanderson
-        System.out.println("[turma-service] Dados iniciais carregados.");
-    };
-}
+    @Bean
+    CommandLineRunner carregarDados(TurmaRepository repository) {
+        return args -> {
+            repository.save(new Turma("TADS", 2025, 1L, 1L, 1L, true)); // curso: Sistemas, professor: Milton Jr
+            repository.save(new Turma("S.O", 2025, 3L, 2L, 2L, true)); // curso: Redes, professor: Alberto
+            repository.save(new Turma("Banco de Dados", 2026, 2L, 3L, 3L, false)); // curso: ADS, professor: Wanderson
+            System.out.println("[turma-service] Dados iniciais carregados.");
+        };
+    }
 }

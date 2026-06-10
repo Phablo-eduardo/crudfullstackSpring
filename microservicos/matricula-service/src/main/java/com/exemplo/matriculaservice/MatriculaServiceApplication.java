@@ -19,7 +19,6 @@ public class MatriculaServiceApplication {
         SpringApplication.run(MatriculaServiceApplication.class, args);
     }
 
-    // ← só adiciona isso:
     @Bean
     public RestTemplate restTemplate() {
         return new RestTemplate();

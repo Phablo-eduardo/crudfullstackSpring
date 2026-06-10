@@ -1,7 +1,10 @@
 package com.exemplo.matriculaservice.controller;
 
+import com.exemplo.matriculaservice.dto.MatriculaDetalhadaDTO;
 import com.exemplo.matriculaservice.model.Matricula;
 import com.exemplo.matriculaservice.service.MatriculaService;
+
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -14,6 +17,8 @@ import java.util.List;
 public class MatriculaController {
 
     private final MatriculaService service;
+    @Autowired
+    private MatriculaDetalhadaDTO matriculaDetalhadaDTO;
 
     public MatriculaController(MatriculaService service) {
         this.service = service;
@@ -32,7 +37,7 @@ public class MatriculaController {
     }
 
     @GetMapping("/{id}/detalhes")
-    public ResponseEntity<Matricula> buscarComDetalhes(@PathVariable Long id) {
+    public ResponseEntity<MatriculaDetalhadaDTO> buscarComDetalhes(@PathVariable Long id) {
         return service.buscarPorIdEnriquecido(id)
                 .map(ResponseEntity::ok)
                 .orElseThrow(() -> new RuntimeException("Matrícula não encontrada: " + id));
@@ -56,7 +61,7 @@ public class MatriculaController {
 
     @PutMapping("/{id}")
     public ResponseEntity<Matricula> atualizar(@PathVariable Long id,
-                                               @RequestBody Matricula matricula) {
+            @RequestBody Matricula matricula) {
         try {
             return ResponseEntity.ok(service.atualizar(id, matricula));
         } catch (RuntimeException e) {
